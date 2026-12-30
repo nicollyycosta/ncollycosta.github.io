@@ -75,7 +75,7 @@ document.documentElement.setAttribute('data-tema',t);})();
 /* ---------- Tokens ---------- */
 :root{
   --fundo:#F4F3F7; --superficie:#FFFFFF; --tinta:#1D1B2C; --texto:#2F2C40; --suave:#5F5B74; --sutil:#8A86A0;
-  --escuro:#26213F; --violeta:#6E5FD3; --lavanda:#ECE9F6; --lavanda-2:#DDD8F0; --linha:#E4E1EC;
+  --escuro:#26213F; --violeta:#6857CC; --erro:#B91C1C; --lavanda:#ECE9F6; --lavanda-2:#DDD8F0; --linha:#E4E1EC;
   --hero:#ECE9F6; --destaque:#7C76A0; --chip:#ECE9F6; --chip-txt:#26213F;
   --cartao-escuro:#26213F; --cartao-escuro-txt:#C9C5DC; --cartao-escuro-linha:#3A3360;
   --botao:#26213F; --botao-txt:#FFFFFF; --botao-hover:#3A3360;
@@ -87,7 +87,7 @@ document.documentElement.setAttribute('data-tema',t);})();
 }
 html[data-tema="escuro"]{
   --fundo:#100E17; --superficie:#1A1726; --tinta:#F3F1FA; --texto:#D9D6E8; --suave:#A5A1BC; --sutil:#7E7999;
-  --escuro:#ECE9FA; --violeta:#B3A8F2; --lavanda:#221E33; --lavanda-2:#2E2848; --linha:#2A2638;
+  --escuro:#ECE9FA; --violeta:#B3A8F2; --erro:#FCA5A5; --lavanda:#221E33; --lavanda-2:#2E2848; --linha:#2A2638;
   --hero:#1C1929; --destaque:#9D97BF; --chip:#2A2540; --chip-txt:#E2DEF5;
   --cartao-escuro:#2A2442; --cartao-escuro-txt:#CFCBE2; --cartao-escuro-linha:#3E3762;
   --botao:#ECE9FA; --botao-txt:#1D1B2C; --botao-hover:#FFFFFF;
@@ -288,7 +288,8 @@ input,textarea{font:inherit;font-weight:400;font-size:15px;color:var(--tinta);bo
 input:hover,textarea:hover{border-color:var(--lavanda-2)}
 input:focus,textarea:focus{outline:none;border-color:var(--violeta);box-shadow:0 0 0 3px color-mix(in srgb,var(--violeta) 18%,transparent)}
 textarea{min-height:120px;resize:vertical}
-form .btn{justify-self:start}
+.form-acoes{display:flex;flex-wrap:wrap;gap:10px}
+#form-nota.erro{color:var(--erro)}
 .nota{font-size:12.5px;color:var(--suave)}
 
 /* ---------- Rodapé ---------- */
@@ -296,7 +297,7 @@ footer{padding:40px 0 110px;font-size:13.5px;color:var(--suave)}
 footer .wrap{position:relative;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;padding-top:28px}
 footer .wrap::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,28px);right:clamp(18px,4vw,28px);border-top:1px solid var(--linha)}
 footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
-footer a{color:var(--suave);text-decoration:none;transition:color .2s}
+footer a{display:inline-block;padding:8px 0;color:var(--suave);text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--tinta)}
 
 /* ---------- WhatsApp flutuante ---------- */
@@ -342,7 +343,8 @@ footer a:hover{color:var(--tinta)}
   .trio .bloco:first-child{grid-column:auto}
   .contato-card{grid-template-columns:1fr 1fr}
 }
-@media (max-width:479px){.acoes .btn{flex:1 1 100%}.btn-fale{display:none}.wpp{right:14px;bottom:14px}.wpp-rotulo{display:none}}
+@media (max-width:359px){.topo .wrap{gap:8px}.topo-acoes{gap:6px}.marca{gap:8px;font-size:15px}}
+@media (max-width:479px){.form-acoes .btn{flex:1 1 100%}.acoes .btn{flex:1 1 100%}.btn-fale{display:none}.wpp{right:14px;bottom:14px}.wpp-rotulo{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -470,7 +472,7 @@ footer a:hover{color:var(--tinta)}
     </div>
     <div class="pilha">
       <article class="caso revelar">
-        <div class="caso-topo"><h3>RHF Talentos – Unidade Curitiba</h3><span class="periodo">Dez 2026 – atual · Remoto</span></div>
+        <div class="caso-topo"><h3>RHF Talentos / Michelle Moreira</h3><span class="periodo">Dez 2026 – atual · Remoto</span></div>
         <p class="papel">Headhunter</p>
         <ul>
           <li>Recrutamento e seleção para empresas atendidas pela unidade, com foco em vagas de Call Center.</li>
@@ -480,18 +482,6 @@ footer a:hover{color:var(--tinta)}
           <li>Retorno aos candidatos em cada etapa e registro do andamento de cada processo.</li>
         </ul>
         <ul class="tags" aria-label="Competências aplicadas"><li>Recrutamento e Seleção</li><li>Hunting</li><li>Triagem de currículos</li><li>Entrevistas por competências</li><li>Relacionamento com candidatos</li><li>Relacionamento com clientes</li></ul>
-      </article>
-      <article class="caso revelar">
-        <div class="caso-topo"><h3>A&amp;L Consultoria e Soluções de RH</h3><span class="periodo">Nov 2026 – atual · Remoto</span></div>
-        <p class="papel">Recrutadora autônoma</p>
-        <ul>
-          <li>Projeto de R&amp;S para empresa do setor de energia, com foco na contratação de Representantes Comerciais em diferentes estados.</li>
-          <li>Hunting e sourcing de perfis comerciais em bases públicas e redes profissionais.</li>
-          <li>Triagem e checagem de dados (contato, região de atuação e duplicidade com a base) antes de cada abordagem.</li>
-          <li>Abordagem ativa e personalizada pelo WhatsApp Business e agendamento de reuniões com o cliente.</li>
-          <li>Controle do funil em planilha, com status, histórico de contato e próximos passos de cada candidato.</li>
-        </ul>
-        <ul class="tags" aria-label="Competências aplicadas"><li>Hunting</li><li>Sourcing</li><li>Triagem</li><li>WhatsApp Business</li><li>Gestão de funil</li></ul>
       </article>
       <article class="caso revelar">
         <div class="caso-topo"><h3>Freelancer de Recrutamento</h3><span class="periodo">2026 · Remoto</span></div>
@@ -618,11 +608,14 @@ footer a:hover{color:var(--tinta)}
       <form id="form-contato" novalidate>
         <p class="form-tit">Envie uma mensagem</p>
         <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
-        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>E-mail (opcional)<input type="email" name="email" autocomplete="email"></label>
         <label>Empresa (opcional)<input type="text" name="empresa" autocomplete="organization"></label>
         <label>Mensagem<textarea name="mensagem" required></textarea></label>
-        <button class="btn btn-escuro" type="submit">Enviar mensagem</button>
-        <p class="nota" id="form-nota" role="status">Ao enviar, seu aplicativo de e-mail abre com a mensagem pronta para nicollycosta.rh@gmail.com.</p>
+        <div class="form-acoes">
+          <button class="btn btn-escuro" type="submit">Enviar pelo WhatsApp</button>
+          <button class="btn btn-contorno" type="button" id="form-email">Enviar por e-mail</button>
+        </div>
+        <p class="nota" id="form-nota" role="status">A mensagem abre pronta no WhatsApp ou no seu aplicativo de <span style="white-space:nowrap">e-mail</span>. É só confirmar o envio.</p>
       </form>
     </div>
   </div>
@@ -712,15 +705,28 @@ footer a:hover{color:var(--tinta)}
     });
   });
 
-  /* Formulário */
-  document.getElementById('form-contato').addEventListener('submit',function(e){
-    e.preventDefault();
-    var f=e.target,nota=document.getElementById('form-nota');
-    if(!f.checkValidity()){nota.textContent='Preencha nome, e-mail e mensagem para continuar.';nota.style.color='#B91C1C';var inv=f.querySelector(':invalid');if(inv)inv.focus();return;}
-    var assunto='Contato pelo site - '+f.nome.value+(f.empresa.value?' ('+f.empresa.value+')':'');
-    var corpo=f.mensagem.value+'\n\n'+f.nome.value+'\n'+f.email.value+(f.empresa.value?'\n'+f.empresa.value:'');
-    window.location.href='mailto:nicollycosta.rh@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
-    nota.style.color='';nota.textContent='Abrindo seu aplicativo de e-mail...';
+  /* Formulário: abre a mensagem pronta no WhatsApp ou no e-mail */
+  var form=document.getElementById('form-contato'),nota=document.getElementById('form-nota');
+  function avisar(txt,erro){nota.textContent=txt;nota.classList.toggle('erro',!!erro);}
+  function valido(){
+    if(form.checkValidity())return true;
+    var inv=form.querySelector(':invalid');
+    avisar(inv&&inv.name==='email'?'Confira o e-mail ou deixe o campo em branco.':'Preencha seu nome e a mensagem para continuar.',true);
+    if(inv)inv.focus();return false;
+  }
+  function dados(){return {nome:form.nome.value.trim(),email:form.email.value.trim(),empresa:form.empresa.value.trim(),mensagem:form.mensagem.value.trim()};}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(!valido())return;
+    var d=dados(),txt='Olá, Nicolly! Meu nome é '+d.nome+(d.empresa?', da empresa '+d.empresa:'')+'. Vim pelo seu portfólio.\n\n'+d.mensagem+(d.email?'\n\nMeu e-mail: '+d.email:'');
+    var url='https://wa.me/5571992407987?text='+encodeURIComponent(txt),jan=window.open(url,'_blank');
+    if(jan)jan.opener=null;else window.location.href=url;
+    avisar('Abrindo o WhatsApp com a sua mensagem pronta.');
+  });
+  document.getElementById('form-email').addEventListener('click',function(){
+    if(!valido())return;
+    var d=dados(),assunto='Contato pelo site - '+d.nome+(d.empresa?' ('+d.empresa+')':'');
+    window.location.href='mailto:nicollycosta.rh@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(d.mensagem+'\n\n'+d.nome+(d.email?'\n'+d.email:'')+(d.empresa?'\n'+d.empresa:''));
+    avisar('Abrindo seu e-mail. Se nada aparecer, use o botão do WhatsApp.');
   });
 })();
 </script>
