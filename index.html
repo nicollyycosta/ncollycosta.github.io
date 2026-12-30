@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="eqHNOYJshArhi3CsQRx1lR9iRAFtWH60FmzOxnEu4i0" />
 <meta name="google-site-verification" content="8tZi9cDZDWLmiMjqShy3_SSql7tUE3O9-WP-CAN2aSQ" />
-<meta name="theme-color" content="#26213F">
+<meta name="theme-color" content="#0D0C14">
 <link rel="canonical" href="https://nicollycosta.com.br/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Nicolly Costa | Recursos Humanos e Recrutamento e Seleção">
@@ -31,12 +31,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('tema');}catch(e){}
-if(t!=='escuro'&&t!=='claro'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'escuro':'claro';}
+if(t!=='escuro'&&t!=='claro'){t='escuro';}
 document.documentElement.setAttribute('data-tema',t);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="nicolly-costa.jpg">
+<link rel="preload" as="image" href="nicolly-costa-recorte.webp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
@@ -72,279 +72,306 @@ document.documentElement.setAttribute('data-tema',t);})();
 }
 </script>
 <style>
-/* ---------- Tokens ---------- */
+/* ---------- Tokens (identidade "dossiê": só cores sólidas) ---------- */
 :root{
-  --fundo:#F4F3F7; --superficie:#FFFFFF; --tinta:#1D1B2C; --texto:#2F2C40; --suave:#5F5B74; --sutil:#8A86A0;
-  --escuro:#26213F; --violeta:#6857CC; --erro:#B91C1C; --lavanda:#ECE9F6; --lavanda-2:#DDD8F0; --linha:#E4E1EC;
-  --hero:#ECE9F6; --destaque:#7C76A0; --chip:#ECE9F6; --chip-txt:#26213F;
-  --cartao-escuro:#26213F; --cartao-escuro-txt:#C9C5DC; --cartao-escuro-linha:#3A3360;
-  --botao:#26213F; --botao-txt:#FFFFFF; --botao-hover:#3A3360;
-  --raio:24px; --raio-m:18px; --raio-p:12px;
-  --secao:clamp(64px,9vw,112px); --gap:clamp(14px,1.6vw,20px);
+  --fundo:#0D0C14; --ficha:#1A1728; --placa:#26213A; --etiqueta:#231F36; --campo:#110F1B;
+  --linha:#3B3554; --linha-2:#4E4570; --tinta:#F3F2F7; --suave:#A59FB8; --acento:#9688EB; --erro:#FCA5A5;
+  --retrato:#272338; --placa-retrato:#2C2642; --degrau:#231F36;
+  --botao:#F3F2F7; --botao-txt:#0D0C14; --cta:#9688EB; --cta-txt:#0D0C14;
+  --secao:clamp(64px,9vw,112px); --gap:28px; --desloca:10px;
   --titulo:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --corpo:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
-}
-html[data-tema="escuro"]{
-  --fundo:#100E17; --superficie:#1A1726; --tinta:#F3F1FA; --texto:#D9D6E8; --suave:#A5A1BC; --sutil:#7E7999;
-  --escuro:#ECE9FA; --violeta:#B3A8F2; --erro:#FCA5A5; --lavanda:#221E33; --lavanda-2:#2E2848; --linha:#2A2638;
-  --hero:#1C1929; --destaque:#9D97BF; --chip:#2A2540; --chip-txt:#E2DEF5;
-  --cartao-escuro:#2A2442; --cartao-escuro-txt:#CFCBE2; --cartao-escuro-linha:#3E3762;
-  --botao:#ECE9FA; --botao-txt:#1D1B2C; --botao-hover:#FFFFFF;
   color-scheme:dark;
+}
+html[data-tema="claro"]{
+  --fundo:#F4F3F7; --ficha:#FFFFFF; --placa:#DDD8F0; --etiqueta:#ECE9F6; --campo:#F4F3F7;
+  --linha:#CBC5E0; --linha-2:#A9A0CD; --tinta:#1D1B2C; --suave:#56526C; --acento:#5646BC; --erro:#B91C1C;
+  --retrato:#E4E0F3; --placa-retrato:#CFC8EA; --degrau:#ECE9F6;
+  --botao:#1D1B2C; --botao-txt:#FFFFFF; --cta:#5646BC; --cta-txt:#FFFFFF;
+  color-scheme:light;
 }
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--fundo)}
-body{font-family:var(--corpo);color:var(--texto);background:var(--fundo);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .3s,color .3s}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--fundo)}
+body{font-family:var(--corpo);color:var(--tinta);background:var(--fundo);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--violeta);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,28px)}
-.pular{position:absolute;left:-999px;top:8px;background:var(--botao);color:var(--botao-txt);padding:10px 16px;border-radius:999px;z-index:60}
+.pular{position:absolute;left:-999px;top:8px;background:var(--botao);color:var(--botao-txt);padding:10px 16px;z-index:60}
 .pular:focus{left:12px}
-h1,h2,h3{font-family:var(--titulo);color:var(--tinta);font-weight:500;letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1}
+h1,h2,h3{font-family:var(--titulo);color:var(--tinta);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08}
 h3{font-size:clamp(17px,1.4vw,19px);line-height:1.3}
 p{text-wrap:pretty}
 .secao{padding-top:var(--secao)}
 
-/* Cabeçalho de seção (editorial) */
-.cab{display:grid;gap:14px 40px;margin-bottom:clamp(28px,4vw,48px);align-items:end}
-.indice{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:12px}
-.indice b{font-family:var(--titulo);font-weight:600;color:var(--violeta);letter-spacing:0}
-.indice::after{content:"";height:1px;width:32px;background:var(--linha)}
-.cab .desc{color:var(--suave);max-width:440px;font-size:15.5px}
+/* ---------- SectionHeader ---------- */
+.cab{display:grid;gap:14px 56px;margin-bottom:clamp(28px,4vw,48px);align-items:end}
+.indice{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
+.indice b{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.traco{display:block;position:relative;width:38px;height:1px;background:var(--linha-2);margin-left:2px}
+.traco::after{content:"";position:absolute;right:-4px;top:-2.5px;width:6px;height:6px;background:var(--acento);transform:rotate(45deg)}
+.desc{color:var(--suave);max-width:460px;font-size:15.5px}
 
-/* ---------- Botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-family:var(--corpo);font-weight:500;font-size:14.5px;padding:0 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;
-  transition:background-color .2s var(--ease),color .2s,box-shadow .2s,transform .2s var(--ease)}
-.btn:active{transform:scale(.98)}
-.btn-escuro{background:var(--botao);color:var(--botao-txt)}
-.btn-escuro:hover{background:var(--botao-hover)}
-.btn-contorno{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--lavanda-2)}
-.btn-contorno:hover{box-shadow:inset 0 0 0 1px var(--sutil)}
+/* ---------- DossierPanel ---------- */
+.dossie{position:relative;isolation:isolate;display:flex;flex-direction:column;--chanfro:20}
+.dossie>.forma{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.forma .corpo{fill:var(--ficha);stroke:var(--linha);stroke-width:1;transition:stroke .2s,fill .2s}
+.forma .placa{fill:var(--placa)}
+.forma .placa-2{fill:var(--placa);stroke:none}
+.dossie-topo{display:flex;align-items:center;height:40px;flex:none}
+.dossie-aba{display:flex;align-items:center;height:40px;padding:0 20px 0 22px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--acento);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dossie-aba.vazia{width:92px;padding:0}
+.dossie-lado{margin-left:40px;padding-right:8px;font-size:13px;line-height:1.3;color:var(--suave);min-width:0}
+.dossie-corpo{flex:1;padding:22px clamp(20px,2.6vw,32px) clamp(24px,2.8vw,32px)}
+/* sem JavaScript: caixa sólida simples */
+.dossie:not(.desenhado)>.dossie-corpo{background:var(--ficha);border:1px solid var(--linha)}
+.dossie.vivo:hover>.forma .corpo{stroke:var(--acento)}
+.num{position:absolute;top:20px;left:22px;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--linha-2);border-radius:5px;background:var(--ficha);font-size:13px;font-weight:600;color:var(--acento);font-variant-numeric:tabular-nums}
+.com-num>.dossie-corpo{padding-top:38px}
+
+/* ---------- ChamferButton ---------- */
+.btn{--c:12px;--sob:var(--ficha);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;
+  font-family:var(--corpo);font-weight:500;font-size:14.5px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:transform .2s var(--ease),background-color .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
 .btn svg{width:16px;height:16px}
+.btn-solido{background:var(--botao);color:var(--botao-txt)}
+.btn-cta{background:var(--cta);color:var(--cta-txt)}
+.btn-contorno{background:var(--linha);color:var(--tinta)}
+.btn-contorno::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--sob);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%)}
+.btn-contorno:hover{background:var(--acento)}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--acento)}
+.btn-cta:focus-visible{box-shadow:inset 0 0 0 2px var(--tinta)}
+.btn-contorno:focus-visible{background:var(--acento);box-shadow:none}
+.btn-contorno:focus-visible::before{inset:2px}
+.btn-peq{--c:9px;min-height:38px;padding:0 15px;font-size:12.5px}
+.btn-quadrado{width:44px;min-height:44px;padding:0}
+.btn-quadrado svg{width:18px;height:18px}
+
+/* ---------- ChamferTag ---------- */
+.tags,.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li,.chips li,.em-andamento{--c:8px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.3;padding:7px 13px;color:var(--tinta);background:var(--linha);
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.tags li::before,.chips li::before,.em-andamento::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--etiqueta);
+  clip-path:polygon(0 0,calc(100% - var(--c) + .6px) 0,100% calc(var(--c) - .6px),100% 100%,calc(var(--c) - .6px) 100%,0 calc(100% - var(--c) + .6px))}
+.chips li::after{content:"";order:-1;width:5px;height:5px;background:var(--acento);transform:rotate(45deg);flex:none}
+.em-andamento{--c:6px;background:var(--linha-2);padding:3px 9px;margin-left:8px;font-family:var(--corpo);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);vertical-align:2px}
+.em-andamento::before{background:var(--placa)}
+
+/* ---------- Marcadores ◆ ---------- */
+.marcadores{list-style:none}
+.marcadores li{position:relative;padding-left:20px}
+.marcadores li::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;background:var(--acento);transform:rotate(45deg)}
 
 /* ---------- Topo ---------- */
-.topo{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--fundo) 86%,transparent);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);transition:box-shadow .25s,background-color .3s}
-.topo.rolou{box-shadow:0 1px 0 var(--linha)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.marca{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:600;color:var(--tinta);text-decoration:none;font-size:16px;white-space:nowrap}
-.marca .logo{width:30px;height:30px;flex:none}
-.marca .logo circle{fill:var(--botao);transition:fill .3s}
-.marca .logo g{stroke:var(--botao-txt);transition:stroke .3s}
-.menu{display:none;list-style:none;gap:4px}
-.menu a{display:block;color:var(--suave);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;transition:color .2s,background-color .2s}
-.menu a:hover{color:var(--tinta)}
-.menu a[aria-current="true"]{color:var(--tinta);background:var(--lavanda)}
+.topo{position:sticky;top:0;z-index:40;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.marca{display:flex;align-items:center;gap:11px;font-family:var(--titulo);font-weight:600;color:var(--tinta);text-decoration:none;font-size:17px;white-space:nowrap}
+.marca .logo{width:32px;height:32px;flex:none}
+.marca .logo .fundo-logo{fill:var(--botao)}
+.marca .logo g{stroke:var(--botao-txt)}
+.menu{display:none;list-style:none;gap:8px}
+.menu a{position:relative;display:block;color:var(--suave);text-decoration:none;font-size:14.5px;padding:8px 12px;transition:color .2s}
+.menu a:hover,.menu a[aria-current="true"]{color:var(--tinta)}
+.menu a[aria-current="true"]::after{content:"";position:absolute;left:50%;bottom:-1px;width:6px;height:6px;margin-left:-3px;background:var(--acento);transform:rotate(45deg)}
 .topo-acoes{display:flex;align-items:center;gap:8px}
-.btn-menu{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--tinta);cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha)}
-.btn-menu svg{width:18px;height:18px}
+.topo .btn{--sob:var(--fundo)}
+.btn-tema .sol,html[data-tema="claro"] .btn-tema .lua{display:block}
+.btn-tema .lua,html[data-tema="claro"] .btn-tema .sol{display:none}
 .btn-menu .x{display:none}
 .btn-menu[aria-expanded="true"] .x{display:block}
 .btn-menu[aria-expanded="true"] .tr{display:none}
-.gaveta{position:fixed;inset:68px 0 auto;z-index:39;background:var(--fundo);border-bottom:1px solid var(--linha);padding:8px 0 20px;
+.gaveta{position:fixed;inset:75px 0 auto;z-index:39;max-height:calc(100dvh - 75px);overflow-y:auto;background:var(--fundo);border-bottom:1px solid var(--linha);padding:8px 0 22px;
   opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .gaveta.aberta{opacity:1;transform:none;pointer-events:auto}
 .gaveta ul{list-style:none;display:grid}
-.gaveta a{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:var(--titulo);font-size:20px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linha)}
-.gaveta a span{font-size:12px;color:var(--sutil);font-family:var(--corpo)}
-.gaveta .btn{margin-top:18px;width:100%;color:var(--botao-txt);font-family:var(--corpo);font-size:15px;border:0;justify-content:center}
+.gaveta li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:var(--titulo);font-size:20px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linha)}
+.gaveta li a span{font-size:12px;font-weight:600;color:var(--acento);font-family:var(--corpo);font-variant-numeric:tabular-nums}
+.gaveta .btn{margin-top:18px;width:100%}
 
-/* Seletor de tema */
-.tema{position:relative;display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha)}
-.tema button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;height:34px;border:0;background:transparent;cursor:pointer;
-  font-family:var(--corpo);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);padding:0 11px;border-radius:999px;transition:color .3s}
-.tema button svg{width:14px;height:14px}
-.tema button[aria-pressed="true"]{color:var(--botao-txt)}
-.tema-ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--botao)}
-.tema .txt{display:none}
+.btn-tema{background:transparent;color:var(--suave)}
+.btn-tema::before{display:none}
+.btn-tema:hover{background:transparent;color:var(--tinta)}
+.btn-tema,.btn-tema:focus-visible{clip-path:none;border:0}
+.btn-tema:focus-visible{background:transparent;color:var(--tinta);outline:2px solid var(--acento);outline-offset:0}
 
 /* ---------- Hero ---------- */
-.hero{padding-top:12px}
-.hero-card{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--raio);background:var(--hero);overflow:hidden;transition:background-color .3s}
-.hero-texto{padding:clamp(32px,5vw,56px) clamp(22px,5vw,60px) 8px;align-self:center}
-.selo{display:inline-flex;max-width:100%;align-items:center;gap:8px;font-size:13px;color:var(--texto);background:var(--superficie);padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:22px}
-.selo i{width:7px;height:7px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 3px rgba(34,160,107,.18)}
-.hero h1{font-size:clamp(40px,4.4vw,52px);line-height:1.03;letter-spacing:-.035em;font-weight:600}
-.hero h1 span{display:block;color:var(--destaque);font-weight:500}
-.hero .lead{margin-top:20px;max-width:460px;color:var(--suave);font-size:clamp(15.5px,1.2vw,17px)}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 28px;list-style:none;margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--lavanda-2);max-width:520px}
-.fatos strong{display:block;font-family:var(--titulo);font-weight:500;font-size:19px;color:var(--tinta);letter-spacing:-.02em;line-height:1.2}
+.hero{padding-top:clamp(20px,3.4vw,42px)}
+.hero .dossie{--chanfro:24}
+.hero>.wrap>.dossie>.dossie-corpo{padding:0;display:flex;flex-direction:column}
+.hero-grade{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"texto" "foto" "fatos"}
+.hero-texto{grid-area:texto;padding:clamp(26px,4vw,44px) clamp(20px,4vw,40px) 0}
+.hero-grade>.hero-foto{grid-area:foto;margin-top:34px;margin-bottom:38px}
+.hero-grade>.fatos{grid-area:fatos;align-self:end}
+.olho{font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--acento);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,4.15vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+.hero h1 span{display:block;color:var(--suave);font-weight:600}
+.lead{margin-top:22px;max-width:540px;color:var(--suave);font-size:clamp(15.5px,1.3vw,17.5px)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-foto{align-self:center;justify-self:center;width:min(100%,340px);position:relative;isolation:isolate;margin-right:var(--desloca);--c:44px}
+.hero-foto::before{content:"";position:absolute;inset:var(--desloca) calc(var(--desloca) * -1) calc(var(--desloca) * -1) var(--desloca);background:var(--placa-retrato);z-index:-1;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.retrato{position:relative;aspect-ratio:10/13;background:var(--linha);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.retrato-dentro{position:absolute;inset:1px;overflow:hidden;background:var(--retrato);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%)}
+.retrato img{position:absolute;left:50%;bottom:0;height:93%;width:auto;max-width:none;transform:translateX(-50%)}
+.fatos{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:var(--degrau);border-top:1px solid var(--linha);margin:0 1px 1px;padding:20px clamp(20px,4vw,40px) 22px;border-radius:0 0 0 6px}
+.fatos li{display:flex;align-items:center;gap:14px}
+.fatos li+li::before{content:none}
+.fatos strong{display:block;font-family:var(--titulo);font-weight:600;font-size:19px;color:var(--tinta);letter-spacing:-.02em;line-height:1.25}
 .fatos span{font-size:13px;color:var(--suave)}
-.hero-foto{display:grid;place-items:center;padding:28px 20px clamp(32px,5vw,48px)}
-.moldura{position:relative;width:min(68vw,260px);aspect-ratio:1}
-.anel{position:absolute;inset:-6.5%;border-radius:50%;border:1px dashed var(--lavanda-2)}
-.circulo{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--superficie);box-shadow:0 0 0 7px color-mix(in srgb,var(--superficie) 60%,transparent)}
-.circulo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+
+/* ---------- Grades e conectores ---------- */
+.grade{display:grid;gap:var(--gap);list-style:none}
 
 /* ---------- Princípios ---------- */
-.principios{display:grid;gap:var(--gap);padding-top:var(--gap)}
-.cartao{border-radius:var(--raio-m);padding:clamp(22px,2.4vw,28px);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--cartao-escuro);transition:background-color .3s}
-.cartao .n{font-family:var(--titulo);font-size:13px;color:var(--cartao-escuro-txt);opacity:.7}
-.cartao h3{color:#fff;font-size:19px;max-width:260px}
-.cartao p{font-size:14px;line-height:1.55;color:var(--cartao-escuro-txt);max-width:340px;margin-top:8px}
-.cartao.claro{background:var(--lavanda)}
-.cartao.claro h3{color:var(--tinta)}
-.cartao.claro p,.cartao.claro .n{color:var(--suave)}
-html[data-tema="escuro"] .cartao h3{color:var(--tinta)}
+.principios{padding-top:var(--gap)}
+.principios h3{font-size:17.5px}
+.principios p{font-size:14px;line-height:1.6;color:var(--suave);margin-top:8px}
+.rotulo{display:block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.sobre{margin-top:var(--secao);border-top:1px solid var(--linha);padding-top:clamp(48px,6vw,72px)}
 
 /* ---------- Sobre ---------- */
-.sobre-grade{display:grid;gap:clamp(28px,4vw,56px)}
-.prosa p{font-size:clamp(16px,1.25vw,17.5px);color:var(--texto);max-width:620px}
+.sobre-grade{display:grid;gap:clamp(32px,4vw,56px);align-items:start}
+.prosa p{font-size:clamp(16px,1.25vw,17px);color:var(--suave);max-width:620px}
 .prosa p+p{margin-top:16px}
 .prosa p:first-child{font-family:var(--titulo);font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--tinta);letter-spacing:-.01em}
-.lista-obj{list-style:none;border-top:1px solid var(--linha)}
-.lista-obj li{padding:18px 0;border-bottom:1px solid var(--linha);display:grid;gap:4px}
-.lista-obj strong{font-family:var(--titulo);font-weight:600;color:var(--tinta);font-size:15.5px}
-.lista-obj span{font-size:14.5px;color:var(--suave)}
-.sub{font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:6px}
+.lista-obj li{padding-top:16px;padding-bottom:16px;border-top:1px solid var(--linha)}
+.lista-obj li:first-child{border-top:0;padding-top:0}
+.lista-obj li:last-child{padding-bottom:0}
+.lista-obj li::before{top:calc(16px + .55em)}
+.lista-obj li:first-child::before{top:.55em}
+.lista-obj strong{display:block;font-family:var(--titulo);font-weight:600;color:var(--tinta);font-size:15.5px}
+.lista-obj span{display:block;font-size:14px;color:var(--suave);margin-top:2px}
 
 /* ---------- Experiência ---------- */
-.exp-grade{display:grid;gap:clamp(24px,4vw,48px)}
-.pilha{display:grid;gap:var(--gap)}
-.caso{background:var(--superficie);border-radius:var(--raio);padding:clamp(22px,3vw,32px);box-shadow:inset 0 0 0 1px var(--linha);transition:box-shadow .25s,background-color .3s}
-.caso:hover{box-shadow:inset 0 0 0 1px var(--lavanda-2)}
-.caso-topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
-.caso h3{font-size:clamp(19px,1.7vw,22px)}
-.periodo{font-size:13px;color:var(--suave);white-space:nowrap}
-.papel{font-size:14px;color:var(--violeta);margin-top:4px;font-weight:500}
-.caso ul{list-style:none;display:grid;gap:9px;font-size:14.5px;color:var(--texto);margin-top:18px}
-.caso li{padding-left:18px;position:relative}
-.caso li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--lavanda-2)}
-.caso ul.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--linha)}
-.caso .tags li{padding-left:12px}
-.caso .tags li::before{display:none}
-.tags li,.chips li{font-size:12.5px;background:var(--chip);color:var(--chip-txt);border-radius:999px;padding:6px 12px;line-height:1.3}
+.exp-grade{display:grid;gap:clamp(28px,4vw,48px);align-items:start}
+.exp-texto .desc{margin-top:18px;max-width:380px}
+.pilha{display:grid;gap:34px;padding-right:var(--desloca)}
+.caso h3{font-size:clamp(19px,1.8vw,23px)}
+.papel{font-size:14.5px;color:var(--acento);margin-top:4px;font-weight:500}
+.caso .marcadores{display:grid;gap:11px;font-size:14.5px;border-top:1px solid var(--linha);margin-top:20px;padding-top:20px}
+.caso .tags{border-top:1px solid var(--linha);margin-top:22px;padding-top:20px}
 
 /* ---------- Processo ---------- */
-.passos{display:grid;gap:var(--gap);list-style:none;counter-reset:p}
-.passo{background:var(--superficie);border-radius:var(--raio-m);padding:24px;box-shadow:inset 0 0 0 1px var(--linha);transition:box-shadow .25s,transform .25s var(--ease),background-color .3s}
-.passo:hover{box-shadow:inset 0 0 0 1px var(--lavanda-2);transform:translateY(-2px)}
-.passo .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lavanda);color:var(--tinta);font-family:var(--titulo);font-weight:600;font-size:13px;margin-bottom:26px}
-.passo h3{font-size:17px;margin-bottom:6px}
-.passo p{font-size:14.5px;color:var(--suave)}
+.passos h3{font-size:17px;margin-bottom:8px}
+.passos p{font-size:14.5px;color:var(--suave)}
 
 /* ---------- Formação ---------- */
-.dupla{display:grid;gap:var(--gap)}
-.bloco{background:var(--superficie);border-radius:var(--raio);padding:clamp(22px,3vw,30px);box-shadow:inset 0 0 0 1px var(--linha);transition:background-color .3s}
-.bloco h3{margin-bottom:12px}
+.formacao-grade{padding-right:var(--desloca)}
+.bloco h3{margin-bottom:12px;font-size:20px}
 .linha-tempo{list-style:none}
-.linha-tempo li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--linha)}
-.linha-tempo li:last-child{border-bottom:0;padding-bottom:0}
-.linha-tempo strong{font-family:var(--titulo);font-weight:600;font-size:15.5px;color:var(--tinta)}
+.linha-tempo li{display:grid;gap:3px;padding:15px 0;border-top:1px solid var(--linha)}
+.linha-tempo li:first-child{border-top:0}
+.linha-tempo li:last-child{padding-bottom:0}
+.linha-tempo strong{font-family:var(--titulo);font-weight:600;font-size:16px;color:var(--tinta)}
 .linha-tempo span{font-size:13.5px;color:var(--suave)}
-.em-andamento{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--violeta);vertical-align:2px}
+.linha-tempo .em-andamento{font-size:10.5px;color:var(--acento)}
 
 /* ---------- Competências ---------- */
-.trio{display:grid;gap:var(--gap)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none}
+.trio h3{margin-bottom:16px}
 
 /* ---------- Contato ---------- */
-.contato-card{background:var(--cartao-escuro);border-radius:var(--raio);padding:clamp(28px,5vw,56px);display:grid;gap:clamp(28px,4vw,48px);color:var(--cartao-escuro-txt);transition:background-color .3s}
-.contato-card .indice{color:var(--cartao-escuro-txt)}
-.contato-card .indice b{color:#C9C0F7}
-.contato-card .indice::after{background:var(--cartao-escuro-linha)}
-.contato-card h2{color:#fff}
-html[data-tema="escuro"] .contato-card h2{color:var(--tinta)}
-.contato-card .intro-c{margin-top:12px;max-width:420px;font-size:15.5px}
-.canais{list-style:none;margin-top:28px;border-top:1px solid var(--cartao-escuro-linha)}
-.canal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--cartao-escuro-linha)}
-.canal a{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;min-height:44px;flex:1;min-width:0}
-html[data-tema="escuro"] .canal a{color:var(--tinta)}
-.canal a:hover strong{text-decoration:underline;text-underline-offset:3px}
-.canal small{display:block;font-size:12px;color:var(--cartao-escuro-txt);opacity:.8}
-.canal strong{font-weight:500;font-size:15px;overflow-wrap:break-word}
-.ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;flex:none}
-html[data-tema="escuro"] .ic{color:var(--tinta)}
-.ic svg{width:17px;height:17px}
-.copiar{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#fff;font:500 12.5px var(--corpo);cursor:pointer;transition:background-color .2s}
-html[data-tema="escuro"] .copiar{color:var(--tinta)}
-.copiar:hover{background:rgba(255,255,255,.16)}
-.grupos{margin-top:28px;display:grid;gap:26px}
-.grupo .canais{margin-top:12px}
-.grupo-tit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--cartao-escuro-txt)}
-.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#C9C0F7;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.perfis{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:26px}
+.contato-grade{display:grid;gap:clamp(36px,4vw,56px);align-items:start}
+.intro-c{margin-top:18px;max-width:460px;font-size:15.5px;color:var(--suave)}
+.grupos{display:grid;gap:28px;margin-top:30px}
+.grupos .dossie{--chanfro:18}
+.grupos .dossie-corpo{padding:6px 18px 10px}
+.canais{list-style:none}
+.canal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--linha)}
+.canal:first-child{border-top:0}
+.canal a{display:flex;align-items:center;gap:14px;color:var(--tinta);text-decoration:none;min-height:46px;flex:1;min-width:0}
+.canal a>span:last-child{min-width:0}
+.canal a:hover strong{color:var(--acento)}
+.canal small{display:block;font-size:12px;color:var(--suave);line-height:1.4}
+.canal strong{display:block;font-weight:500;font-size:15px;overflow-wrap:anywhere;transition:color .2s}
+.ic{--c:9px;position:relative;isolation:isolate;width:40px;height:40px;display:grid;place-items:center;flex:none;color:var(--acento);background:var(--linha-2);
+  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.ic::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--ficha);clip-path:polygon(calc(var(--c) - .6px) 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%,0 calc(var(--c) - .6px))}
+.ic svg{width:18px;height:18px}
+.copiar{flex:none;min-width:86px}
+.copiar.copiado{background:var(--acento);color:var(--acento)}
+.perfis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px}
+.perfis .btn{--sob:var(--fundo)}
 .sociais{list-style:none;display:flex;gap:10px}
-.social{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;transition:background-color .2s,color .2s}
-html[data-tema="escuro"] .social{color:var(--tinta)}
-.social svg{width:19px;height:19px}
-.social:hover,.social:focus-visible{background:rgba(201,192,247,.16);color:#C9C0F7}
-.btn-cv{min-height:44px}
-.contato-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn-claro{background:#fff;color:#1D1B2C}
-.btn-claro:hover{background:#ECE9FA}
-.btn-linha{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--cartao-escuro-linha)}
-html[data-tema="escuro"] .btn-linha{color:var(--tinta)}
-.btn-linha:hover{box-shadow:inset 0 0 0 1px var(--cartao-escuro-txt)}
-form{background:var(--superficie);border-radius:var(--raio-m);padding:clamp(20px,2.6vw,28px);display:grid;gap:14px;color:var(--texto)}
-.form-tit{font-family:var(--titulo);font-size:18px;color:var(--tinta);font-weight:500}
-label{font-size:13px;font-weight:600;color:var(--tinta);display:grid;gap:6px}
-input,textarea{font:inherit;font-weight:400;font-size:15px;color:var(--tinta);border:1px solid var(--linha);border-radius:var(--raio-p);padding:12px 14px;background:var(--fundo);width:100%;transition:border-color .2s,box-shadow .2s}
-input:hover,textarea:hover{border-color:var(--lavanda-2)}
-input:focus,textarea:focus{outline:none;border-color:var(--violeta);box-shadow:0 0 0 3px color-mix(in srgb,var(--violeta) 18%,transparent)}
-textarea{min-height:120px;resize:vertical}
-.form-acoes{display:flex;flex-wrap:wrap;gap:10px}
+
+.form-dossie{margin-right:var(--desloca)}
+form{display:grid;gap:15px}
+.form-tit{font-family:var(--titulo);font-size:20px;color:var(--tinta);font-weight:600}
+label{font-size:13px;font-weight:500;color:var(--suave);display:grid;gap:7px}
+.campo{--c:12px;display:block;padding:1px;background:var(--linha);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);transition:background-color .2s}
+.campo:hover{background:var(--linha-2)}
+.campo:focus-within{background:var(--acento)}
+input,textarea{display:block;width:100%;border:0;outline:0;border-radius:0;font:inherit;font-weight:400;font-size:16px;color:var(--tinta);background:var(--campo);padding:11px 14px;
+  clip-path:polygon(0 0,calc(100% - 11.4px) 0,100% 11.4px,100% 100%,0 100%)}
+input:focus-visible,textarea:focus-visible{outline:0}
+textarea{min-height:128px;resize:none}
+.form-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 #form-nota.erro{color:var(--erro)}
 .nota{font-size:12.5px;color:var(--suave)}
 
 /* ---------- Rodapé ---------- */
-footer{padding:40px 0 110px;font-size:13.5px;color:var(--suave)}
-footer .wrap{position:relative;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;padding-top:28px}
-footer .wrap::before{content:"";position:absolute;top:0;left:clamp(18px,4vw,28px);right:clamp(18px,4vw,28px);border-top:1px solid var(--linha)}
-footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+footer{margin-top:var(--secao);padding-bottom:36px;font-size:13.5px;color:var(--suave)}
+footer .wrap>div{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--linha);padding-top:26px}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px}
 footer a{display:inline-block;padding:8px 0;color:var(--suave);text-decoration:none;transition:color .2s}
-footer a:hover{color:var(--tinta)}
-
-/* ---------- WhatsApp flutuante ---------- */
-.wpp{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
-.wpp.visivel{opacity:1;transform:none;pointer-events:auto}
-.wpp-bola{width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(37,211,102,.55);transition:transform .2s var(--ease)}
-.wpp-bola svg{width:28px;height:28px}
-.wpp:hover .wpp-bola{transform:scale(1.05)}
-.wpp-rotulo{background:var(--superficie);color:var(--tinta);font-size:13px;font-weight:500;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha);white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s}
-.wpp:hover .wpp-rotulo,.wpp:focus-visible .wpp-rotulo{opacity:1;transform:none}
+footer a:hover{color:var(--acento)}
 
 /* ---------- Entrada suave ---------- */
 .js .revelar{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .revelar.visto{opacity:1;transform:none}
 
 /* ---------- Responsivo ---------- */
-@media (min-width:640px){
-  .tema .txt{display:inline}
-  .moldura{width:320px}
-  .principios{grid-template-columns:repeat(2,1fr)}
-  .principios .claro{grid-column:1/-1}
-  .passos,.dupla{grid-template-columns:repeat(2,1fr)}
-  .trio{grid-template-columns:repeat(2,1fr)}
-  .trio .bloco:first-child{grid-column:1/-1}
+@media (max-width:767px){
+  :root{--desloca:6px;--gap:20px}
+  .hero-foto{width:min(78%,320px);--c:34px}
+  .fatos{clip-path:polygon(0 0,100% 0,100% calc(100% - 23.4px),calc(100% - 23.4px) 100%,0 100%)}
+  .fatos li::after{content:none}
 }
+@media (min-width:768px){
+  .dupla,.principios,.passos,.trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .principios>:last-child,.trio>:last-child{grid-column:1/-1}
+  .hero-grade{grid-template-columns:minmax(0,1fr) minmax(230px,280px);grid-template-areas:"texto foto" "fatos foto";grid-template-rows:1fr auto;column-gap:8px}
+  .hero-grade>.hero-foto{margin:36px calc(var(--desloca) + 26px) 36px 0;width:auto;justify-self:stretch}
+  .hero-grade>.fatos{margin-top:30px;justify-self:start}
+  .fatos{flex-direction:row;align-items:center;gap:0;align-self:flex-start;border-right:0;padding-right:72px;margin-right:0;
+    border-top:0;background:var(--linha);position:relative;isolation:isolate;clip-path:polygon(0 0,calc(100% - 48px) 0,100% 100%,0 100%)}
+  .fatos::before{content:"";position:absolute;inset:1px 0 0 0;z-index:-1;background:var(--degrau);clip-path:polygon(0 0,calc(100% - 48.6px) 0,calc(100% - 1.3px) 100%,0 100%)}
+  .fatos li+li::before{content:"";width:7px;height:7px;margin:0 clamp(16px,2.6vw,36px);background:var(--suave);transform:rotate(45deg)}
+}
+@media (min-width:768px) and (max-width:959px){.hero-grade{grid-template-areas:"texto foto" "fatos fatos"}.hero-grade>.fatos{margin-top:32px}}
+@media (min-width:1100px){.hero-grade{grid-template-columns:minmax(0,1fr) 340px}.hero-grade>.hero-foto{margin-right:calc(var(--desloca) + 40px)}}
 @media (min-width:960px){
   .menu{display:flex}
-  .btn-menu,.gaveta{display:none}
-  .cab{grid-template-columns:1fr 1fr}
-  .cab .desc{justify-self:end}
-  .hero-card{grid-template-columns:1.15fr 1fr;min-height:560px}
-  .hero-texto{padding:56px 0 56px 60px}
   .hero h1 span{white-space:nowrap}
-  .hero-foto{padding:48px}
-  .moldura{width:min(400px,32vw)}
-  .principios{grid-template-columns:1.3fr 1fr 1fr}
-  .principios .claro{grid-column:auto}
-  .sobre-grade{grid-template-columns:1.25fr 1fr}
+  .btn-menu,.gaveta{display:none}
+  .cab{grid-template-columns:1.35fr 1fr}
+  .cab .desc{justify-self:end}
+  .principios,.passos,.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .principios>:last-child,.trio>:last-child{grid-column:auto}
+  .principios>:not(:nth-child(3n))::before,.passos>:not(:nth-child(3n))::before,.trio>:not(:nth-child(3n))::before{content:"";position:absolute;left:100%;top:60%;width:var(--gap);height:1px;background:var(--linha)}
+  .principios>:not(:nth-child(3n))::after,.passos>:not(:nth-child(3n))::after,.trio>:not(:nth-child(3n))::after{content:"";position:absolute;left:calc(100% + var(--gap) / 2 - 3.5px);top:calc(60% - 3px);width:7px;height:7px;background:var(--linha-2);transform:rotate(45deg)}
+  .sobre-grade{grid-template-columns:1.35fr 1fr}
   .exp-grade{grid-template-columns:.85fr 1.15fr}
-  .exp-texto{position:sticky;top:100px;align-self:start}
-  .passos{grid-template-columns:repeat(3,1fr)}
-  .trio{grid-template-columns:repeat(3,1fr)}
-  .trio .bloco:first-child{grid-column:auto}
-  .contato-card{grid-template-columns:1fr 1fr}
+  .exp-texto{position:sticky;top:108px}
+  .contato-grade{grid-template-columns:1fr 1fr}
 }
-@media (max-width:359px){.topo .wrap{gap:8px}.topo-acoes{gap:6px}.marca{gap:8px;font-size:15px}}
-@media (max-width:479px){.form-acoes .btn{flex:1 1 100%}.acoes .btn{flex:1 1 100%}.btn-fale{display:none}.wpp{right:14px;bottom:14px}.wpp-rotulo{display:none}}
+@media (max-width:479px){
+  .form-acoes .btn,.acoes .btn{flex:1 1 100%}
+  .btn-fale{display:none}
+  .dossie-aba{padding:0 14px 0 16px;font-size:11px;letter-spacing:.1em}
+  .dossie-aba.vazia{padding:0}
+  .dossie-lado{margin-left:32px;font-size:12px}
+  .canal{gap:8px}
+  .canal a{gap:10px}
+  .canal strong{font-size:14px}
+  .ic{width:34px;height:34px}
+  .copiar{min-width:0;padding:0 11px}
+}
+@media (max-width:359px){.hero h1{font-size:34px}.topo .wrap{gap:8px}.topo-acoes{gap:6px}.marca{gap:8px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -358,7 +385,7 @@ footer a:hover{color:var(--tinta)}
 <header class="topo" id="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Nicolly Costa, voltar ao início">
-      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(9 3)"><path d="M14 66V44a14 14 0 0 1 28 0v22"/><path d="M70 46.5a14 14 0 1 0 0 19"/></g></svg>
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path class="fundo-logo" d="M20 0H100V80L80 100H0V20Z"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(9 3)"><path d="M14 66V44a14 14 0 0 1 28 0v22"/><path d="M70 46.5a14 14 0 1 0 0 19"/></g></svg>
       Nicolly Costa
     </a>
     <nav aria-label="Navegação principal">
@@ -371,13 +398,12 @@ footer a:hover{color:var(--tinta)}
       </ul>
     </nav>
     <div class="topo-acoes">
-      <div class="tema" role="group" aria-label="Tema do site">
-        <span class="tema-ind" aria-hidden="true"></span>
-        <button type="button" data-tema="escuro" aria-pressed="false" aria-label="Tema escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="txt">Escuro</span></button>
-        <button type="button" data-tema="claro" aria-pressed="true" aria-label="Tema claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="txt">Claro</span></button>
-      </div>
-      <a class="btn btn-escuro btn-fale" href="#contato">Fale comigo</a>
-      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+      <button class="btn btn-contorno btn-quadrado btn-peq btn-tema" type="button" id="tema" aria-label="Mudar para o tema claro" title="Mudar o tema">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-cta btn-fale" href="#contato">Fale comigo</a>
+      <button class="btn btn-contorno btn-quadrado btn-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
         <svg class="tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -393,7 +419,7 @@ footer a:hover{color:var(--tinta)}
       <li><a href="#formacao">Formação <span>04</span></a></li>
       <li><a href="#competencias">Competências <span>05</span></a></li>
     </ul>
-    <a class="btn btn-escuro" href="#contato">Fale comigo</a>
+    <a class="btn btn-cta" href="#contato">Fale comigo</a>
   </div>
 </div>
 
@@ -401,48 +427,51 @@ footer a:hover{color:var(--tinta)}
 
 <section class="hero" id="inicio" aria-labelledby="titulo-principal">
   <div class="wrap">
-    <div class="hero-card">
-      <div class="hero-texto">
-        <h1 id="titulo-principal">Nicolly Costa <span>Recrutamento e Seleção</span></h1>
-        <p class="lead">Profissional de Recursos Humanos que encontra, avalia e aproxima os profissionais certos das empresas certas, com busca ativa, triagem criteriosa e um processo transparente.</p>
-        <div class="acoes">
-          <a class="btn btn-escuro" href="#contato">Entrar em contato</a>
-        </div>
+    <div class="dossie">
+      <div class="dossie-topo"><div class="dossie-aba">R&amp;S · Dossiê</div></div>
+      <div class="dossie-corpo">
+        <div class="hero-grade">
+          <div class="hero-texto">
+            <p class="olho">Recrutamento e Seleção</p>
+            <h1 id="titulo-principal">Nicolly Costa <span>Recrutamento e Seleção</span></h1>
+            <p class="lead">Profissional de Recursos Humanos que encontra, avalia e aproxima os profissionais certos das empresas certas, com busca ativa, triagem criteriosa e um processo transparente.</p>
+            <div class="acoes">
+              <a class="btn btn-solido" href="#contato">Entrar em contato</a>
+            </div>
+          </div>
+          <div class="hero-foto">
+            <div class="retrato"><div class="retrato-dentro"><img src="nicolly-costa-recorte.webp" width="909" height="913" alt="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção" fetchpriority="high"></div></div>
+          </div>
         <ul class="fatos">
-          <li><strong>R&amp;S</strong><span>Hunting e triagem</span></li>
-          <li><strong>Brasil</strong><span>Remoto e presencial</span></li>
-          <li><strong>Gestão de RH</strong><span>Faculdade GRAN</span></li>
+          <li><div><strong>R&amp;S</strong><span>Hunting e triagem</span></div></li>
+          <li><div><strong>Brasil</strong><span>Remoto e presencial</span></div></li>
+          <li><div><strong>Gestão de RH</strong><span>Faculdade GRAN</span></div></li>
         </ul>
-      </div>
-      <div class="hero-foto">
-        <div class="moldura">
-          <span class="anel" aria-hidden="true"></span>
-          <div class="circulo"><img src="nicolly-costa.jpg" width="460" height="460" alt="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção" fetchpriority="high"></div>
         </div>
       </div>
     </div>
 
-    <div class="principios" aria-label="Princípios de trabalho">
-      <article class="cartao claro revelar">
-        <span class="n">Princípio 01</span>
-        <div><h3>Gente no centro, processo bem feito</h3><p>Escuta e retorno ao candidato, com critérios claros e comunicação constante com o gestor.</p></div>
+    <div class="grade principios" aria-label="Princípios de trabalho">
+      <article class="dossie com-num vivo revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">01</span>
+        <div class="dossie-corpo"><span class="rotulo">Princípio 01</span><h3>Gente no centro, processo bem feito</h3><p>Escuta e retorno ao candidato, com critérios claros e comunicação constante com o gestor.</p></div>
       </article>
-      <article class="cartao revelar">
-        <span class="n">Princípio 02</span>
-        <div><h3>Busca ativa, triagem criteriosa</h3><p>Checagem de dados antes de cada abordagem, para entregar perfis alinhados ao que a vaga pede.</p></div>
+      <article class="dossie com-num vivo revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">02</span>
+        <div class="dossie-corpo"><span class="rotulo">Princípio 02</span><h3>Busca ativa, triagem criteriosa</h3><p>Checagem de dados antes de cada abordagem, para entregar perfis alinhados ao que a vaga pede.</p></div>
       </article>
-      <article class="cartao revelar">
-        <span class="n">Princípio 03</span>
-        <div><h3>Funil organizado e rastreável</h3><p>Status, histórico e próximos passos registrados, para o gestor acompanhar cada etapa.</p></div>
+      <article class="dossie com-num vivo revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">03</span>
+        <div class="dossie-corpo"><span class="rotulo">Princípio 03</span><h3>Funil organizado e rastreável</h3><p>Status, histórico e próximos passos registrados, para o gestor acompanhar cada etapa.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="secao" id="sobre" aria-labelledby="t-sobre">
+<section class="sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="wrap">
     <div class="cab revelar">
-      <div><p class="indice"><b>01</b>Sobre</p><h2 id="t-sobre">Quem é Nicolly Costa</h2></div>
+      <div><p class="indice"><b>01</b>Sobre<i class="traco" aria-hidden="true"></i></p><h2 id="t-sobre">Quem é Nicolly Costa</h2></div>
       <p class="desc">RH com foco em Recrutamento e Seleção, atuando de forma autônoma e remota.</p>
     </div>
     <div class="sobre-grade">
@@ -451,13 +480,15 @@ footer a:hover{color:var(--tinta)}
         <p>Atuo na ponta da atração de talentos: mapeio perfis, faço a abordagem ativa, conduzo a triagem e entrego ao cliente candidatos alinhados ao que a vaga realmente pede. Acredito que um bom processo seletivo une uma visão humanizada a uma operação eficiente, com registro de cada etapa.</p>
         <p>Hoje trabalho de forma autônoma e remota em projetos de recrutamento, e sigo investindo em formação para tornar minha atuação cada vez mais estratégica e orientada por dados.</p>
       </div>
-      <div class="revelar">
-        <p class="sub">Objetivos de carreira</p>
-        <ul class="lista-obj">
-          <li><strong>Crescer em Recrutamento e Seleção</strong><span>Consolidar experiência em processos completos, do alinhamento de perfil ao fechamento da vaga.</span></li>
-          <li><strong>Atuação estratégica</strong><span>Usar indicadores e ferramentas de análise para contratações mais rápidas e assertivas.</span></li>
-          <li><strong>Novas oportunidades</strong><span>Aberta a estágios, projetos freelance e posições em R&amp;S, inclusive remotas e internacionais.</span></li>
-        </ul>
+      <div class="dossie revelar">
+        <div class="dossie-topo"><p class="dossie-aba">Objetivos de carreira</p></div>
+        <div class="dossie-corpo">
+          <ul class="marcadores lista-obj">
+            <li><strong>Crescer em Recrutamento e Seleção</strong><span>Consolidar experiência em processos completos, do alinhamento de perfil ao fechamento da vaga.</span></li>
+            <li><strong>Atuação estratégica</strong><span>Usar indicadores e ferramentas de análise para contratações mais rápidas e assertivas.</span></li>
+            <li><strong>Novas oportunidades</strong><span>Aberta a estágios, projetos freelance e posições em R&amp;S, inclusive remotas e internacionais.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -466,32 +497,38 @@ footer a:hover{color:var(--tinta)}
 <section class="secao" id="experiencia" aria-labelledby="t-exp">
   <div class="wrap exp-grade">
     <div class="exp-texto revelar">
-      <p class="indice"><b>02</b>Experiência</p>
+      <p class="indice"><b>02</b>Experiência<i class="traco" aria-hidden="true"></i></p>
       <h2 id="t-exp">Atuação em recrutamento</h2>
-      <p class="desc" style="margin-top:14px;color:var(--suave);max-width:360px">Projetos conduzidos de ponta a ponta: do mapeamento de perfis ao agendamento com o cliente.</p>
+      <p class="desc">Projetos conduzidos de ponta a ponta: do mapeamento de perfis ao agendamento com o cliente.</p>
     </div>
     <div class="pilha">
-      <article class="caso revelar">
-        <div class="caso-topo"><h3>RHF Talentos / Michelle Moreira</h3><span class="periodo">Dez 2026 – atual · Remoto</span></div>
-        <p class="papel">Headhunter</p>
-        <ul>
-          <li>Recrutamento e seleção para empresas atendidas pela unidade, com foco em vagas de Call Center.</li>
-          <li>Hunting e sourcing de candidatos em redes profissionais e bases de currículos.</li>
-          <li>Triagem de currículos e entrevistas iniciais, com checagem dos requisitos de cada vaga.</li>
-          <li>Alinhamento do perfil da vaga com a unidade e acompanhamento dos candidatos até o fechamento.</li>
-          <li>Retorno aos candidatos em cada etapa e registro do andamento de cada processo.</li>
-        </ul>
-        <ul class="tags" aria-label="Competências aplicadas"><li>Recrutamento e Seleção</li><li>Hunting</li><li>Triagem de currículos</li><li>Entrevistas por competências</li><li>Relacionamento com candidatos</li><li>Relacionamento com clientes</li></ul>
+      <article class="dossie caso revelar" data-placa>
+        <div class="dossie-topo"><p class="dossie-aba">Dez 2026 – atual · Remoto</p></div>
+        <div class="dossie-corpo">
+          <h3>RHF Talentos / Michelle Moreira</h3>
+          <p class="papel">Headhunter</p>
+          <ul class="marcadores">
+            <li>Recrutamento e seleção para empresas atendidas pela unidade, com foco em vagas de Call Center.</li>
+            <li>Hunting e sourcing de candidatos em redes profissionais e bases de currículos.</li>
+            <li>Triagem de currículos e entrevistas iniciais, com checagem dos requisitos de cada vaga.</li>
+            <li>Alinhamento do perfil da vaga com a unidade e acompanhamento dos candidatos até o fechamento.</li>
+            <li>Retorno aos candidatos em cada etapa e registro do andamento de cada processo.</li>
+          </ul>
+          <ul class="tags" aria-label="Competências aplicadas"><li>Recrutamento e Seleção</li><li>Hunting</li><li>Triagem de currículos</li><li>Entrevistas por competências</li><li>Relacionamento com candidatos</li><li>Relacionamento com clientes</li></ul>
+        </div>
       </article>
-      <article class="caso revelar">
-        <div class="caso-topo"><h3>Freelancer de Recrutamento</h3><span class="periodo">2026 · Remoto</span></div>
-        <p class="papel">Recrutamento e Seleção</p>
-        <ul>
-          <li>Sourcing de candidatos conforme o perfil solicitado.</li>
-          <li>Triagem de currículos a partir dos requisitos da vaga.</li>
-          <li>Condução de entrevistas com os candidatos pré-selecionados.</li>
-        </ul>
-        <ul class="tags" aria-label="Competências aplicadas"><li>Sourcing</li><li>Triagem de currículos</li><li>Entrevistas</li></ul>
+      <article class="dossie caso revelar">
+        <div class="dossie-topo"><p class="dossie-aba">2026 · Remoto</p></div>
+        <div class="dossie-corpo">
+          <h3>Freelancer de Recrutamento</h3>
+          <p class="papel">Recrutamento e Seleção</p>
+          <ul class="marcadores">
+            <li>Sourcing de candidatos conforme o perfil solicitado.</li>
+            <li>Triagem de currículos a partir dos requisitos da vaga.</li>
+            <li>Condução de entrevistas com os candidatos pré-selecionados.</li>
+          </ul>
+          <ul class="tags" aria-label="Competências aplicadas"><li>Sourcing</li><li>Triagem de currículos</li><li>Entrevistas</li></ul>
+        </div>
       </article>
     </div>
   </div>
@@ -500,16 +537,16 @@ footer a:hover{color:var(--tinta)}
 <section class="secao" id="processo" aria-labelledby="t-proc">
   <div class="wrap">
     <div class="cab revelar">
-      <div><p class="indice"><b>03</b>Método</p><h2 id="t-proc">Como conduzo um processo</h2></div>
+      <div><p class="indice"><b>03</b>Método<i class="traco" aria-hidden="true"></i></p><h2 id="t-proc">Como conduzo um processo</h2></div>
       <p class="desc">Seis etapas claras, para o gestor saber o que acontece em cada fase da vaga.</p>
     </div>
-    <ol class="passos">
-      <li class="passo revelar"><span class="num">01</span><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></li>
-      <li class="passo revelar"><span class="num">02</span><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></li>
-      <li class="passo revelar"><span class="num">03</span><h3>Triagem estratégica</h3><p>Análise de currículos pelos requisitos da vaga e checagem de dados antes do contato.</p></li>
-      <li class="passo revelar"><span class="num">04</span><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></li>
-      <li class="passo revelar"><span class="num">05</span><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></li>
-      <li class="passo revelar"><span class="num">06</span><h3>Funil organizado</h3><p>Registro de status, histórico e próximos passos, para o gestor acompanhar cada etapa.</p></li>
+    <ol class="grade passos">
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">01</span><div class="dossie-corpo"><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">02</span><div class="dossie-corpo"><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">03</span><div class="dossie-corpo"><h3>Triagem estratégica</h3><p>Análise de currículos pelos requisitos da vaga e checagem de dados antes do contato.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">04</span><div class="dossie-corpo"><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">05</span><div class="dossie-corpo"><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">06</span><div class="dossie-corpo"><h3>Funil organizado</h3><p>Registro de status, histórico e próximos passos, para o gestor acompanhar cada etapa.</p></div></li>
     </ol>
   </div>
 </section>
@@ -517,25 +554,31 @@ footer a:hover{color:var(--tinta)}
 <section class="secao" id="formacao" aria-labelledby="t-form">
   <div class="wrap">
     <div class="cab revelar">
-      <div><p class="indice"><b>04</b>Formação</p><h2 id="t-form">Formação e qualificações</h2></div>
+      <div><p class="indice"><b>04</b>Formação<i class="traco" aria-hidden="true"></i></p><h2 id="t-form">Formação e qualificações</h2></div>
       <p class="desc">Base acadêmica em Gestão de RH e cursos voltados a R&amp;S e análise de dados.</p>
     </div>
-    <div class="dupla">
-      <div class="bloco revelar">
-        <h3>Formação acadêmica</h3>
-        <ul class="linha-tempo">
-          <li><strong>Gestão de Recursos Humanos <span class="em-andamento">Em andamento</span></strong><span>Faculdade GRAN · 2º semestre</span></li>
-          <li><strong>Ciências Biológicas</strong><span>UCSAL · matrícula suspensa (4º semestre)</span></li>
-        </ul>
+    <div class="grade dupla formacao-grade">
+      <div class="dossie bloco revelar" data-placa>
+        <div class="dossie-topo"><p class="dossie-aba">01 · Acadêmica</p></div>
+        <div class="dossie-corpo">
+          <h3>Formação acadêmica</h3>
+          <ul class="linha-tempo">
+            <li><strong>Gestão de Recursos Humanos <span class="em-andamento">Em andamento</span></strong><span>Faculdade GRAN · 2º semestre</span></li>
+            <li><strong>Ciências Biológicas</strong><span>UCSAL · matrícula suspensa (4º semestre)</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="bloco revelar">
-        <h3>Cursos e certificações</h3>
-        <ul class="linha-tempo">
-          <li><strong>Recrutamento e Seleção por Competências</strong><span>Escola de Pessoas / Sólides · 2026</span></li>
-          <li><strong>Gestão de Pessoas</strong><span>Sebrae · 2026</span></li>
-          <li><strong>Clima e Engajamento</strong><span>Gupy Educação Corporativa · 2026</span></li>
-          <li><strong>Power BI <span class="em-andamento">Em andamento</span></strong><span>Tecnologia aplicada a RH</span></li>
-        </ul>
+      <div class="dossie bloco revelar" data-placa>
+        <div class="dossie-topo"><p class="dossie-aba">02 · Certificações</p></div>
+        <div class="dossie-corpo">
+          <h3>Cursos e certificações</h3>
+          <ul class="linha-tempo">
+            <li><strong>Recrutamento e Seleção por Competências</strong><span>Escola de Pessoas / Sólides · 2026</span></li>
+            <li><strong>Gestão de Pessoas</strong><span>Sebrae · 2026</span></li>
+            <li><strong>Clima e Engajamento</strong><span>Gupy Educação Corporativa · 2026</span></li>
+            <li><strong>Power BI <span class="em-andamento">Em andamento</span></strong><span>Tecnologia aplicada a RH</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -544,79 +587,92 @@ footer a:hover{color:var(--tinta)}
 <section class="secao" id="competencias" aria-labelledby="t-comp">
   <div class="wrap">
     <div class="cab revelar">
-      <div><p class="indice"><b>05</b>Competências</p><h2 id="t-comp">Hard e soft skills</h2></div>
+      <div><p class="indice"><b>05</b>Competências<i class="traco" aria-hidden="true"></i></p><h2 id="t-comp">Hard e soft skills</h2></div>
       <p class="desc">Técnicas de recrutamento, ferramentas do dia a dia e o jeito de conduzir pessoas.</p>
     </div>
-    <div class="trio">
-      <div class="bloco revelar">
-        <h3>Técnicas de R&amp;S</h3>
-        <ul class="chips"><li>Hunting / Sourcing</li><li>Triagem de currículos</li><li>Entrevista por competências</li><li>Employer Branding</li><li>Análise de perfil comportamental</li><li>Alinhamento de perfil com gestores</li></ul>
+    <div class="grade trio">
+      <div class="dossie com-num revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">01</span>
+        <div class="dossie-corpo"><h3>Técnicas de R&amp;S</h3>
+        <ul class="chips"><li>Hunting / Sourcing</li><li>Triagem de currículos</li><li>Entrevista por competências</li><li>Employer Branding</li><li>Análise de perfil comportamental</li><li>Alinhamento de perfil com gestores</li></ul></div>
       </div>
-      <div class="bloco revelar">
-        <h3>Ferramentas e tecnologia</h3>
-        <ul class="chips"><li>LinkedIn</li><li>Plataformas de vagas</li><li>Planilhas de acompanhamento</li><li>WhatsApp Business</li><li>Excel (intermediário)</li><li>Google Planilhas</li><li>PowerPoint (avançado)</li><li>Google Drive</li><li>Power BI (em estudo)</li></ul>
+      <div class="dossie com-num revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">02</span>
+        <div class="dossie-corpo"><h3>Ferramentas e tecnologia</h3>
+        <ul class="chips"><li>LinkedIn</li><li>Plataformas de vagas</li><li>Planilhas de acompanhamento</li><li>WhatsApp Business</li><li>Excel (intermediário)</li><li>Google Planilhas</li><li>PowerPoint (avançado)</li><li>Google Drive</li><li>Power BI (em estudo)</li></ul></div>
       </div>
-      <div class="bloco revelar">
-        <h3>Soft skills</h3>
-        <ul class="chips"><li>Comunicação assertiva</li><li>Escuta ativa</li><li>Organização</li><li>Visão analítica</li><li>Gestão de tempo</li><li>Candidate Experience</li></ul>
+      <div class="dossie com-num revelar">
+        <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">03</span>
+        <div class="dossie-corpo"><h3>Soft skills</h3>
+        <ul class="chips"><li>Comunicação assertiva</li><li>Escuta ativa</li><li>Organização</li><li>Visão analítica</li><li>Gestão de tempo</li><li>Candidate Experience</li></ul></div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="secao" id="contato" aria-labelledby="t-cont">
-  <div class="wrap">
-    <div class="contato-card revelar">
-      <div>
-        <p class="indice"><b>06</b>Contato</p>
-        <h2 id="t-cont">Vamos conversar?</h2>
-        <p class="intro-c">Precisa de apoio em um processo seletivo ou tem uma oportunidade em Recrutamento e Seleção? Fale comigo pelo canal que preferir.</p>
-        <div class="grupos">
-        <div class="grupo" role="group" aria-labelledby="g-direto">
-          <p class="grupo-tit" id="g-direto"><span class="tag">Contratação direta</span>Oportunidades com Nicolly</p>
-          <ul class="canais">
-            <li class="canal"><a href="https://wa.me/5571992407987" target="_blank" rel="noopener noreferrer">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><small>WhatsApp</small><strong>(71) 99240-7987</strong></span></a></li>
-            <li class="canal"><a href="mailto:nicollycosta.rh@gmail.com">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-              <span><small>E-mail</small><strong>nicollycosta.rh<wbr>@gmail.com</strong></span></a>
-              <button class="copiar" type="button" data-copiar="nicollycosta.rh@gmail.com" aria-label="Copiar e-mail para contratação direta">Copiar</button></li>
-          </ul>
+  <div class="wrap contato-grade">
+    <div class="revelar">
+      <p class="indice"><b>06</b>Contato<i class="traco" aria-hidden="true"></i></p>
+      <h2 id="t-cont">Vamos conversar?</h2>
+      <p class="intro-c">Precisa de apoio em um processo seletivo ou tem uma oportunidade em Recrutamento e Seleção? Fale comigo pelo canal que preferir.</p>
+      <div class="grupos">
+        <div class="dossie" role="group" aria-labelledby="g-direto">
+          <p class="dossie-topo" id="g-direto"><span class="dossie-aba">Contratação direta</span><span class="dossie-lado">Oportunidades com Nicolly</span></p>
+          <div class="dossie-corpo">
+            <ul class="canais">
+              <li class="canal"><a href="https://wa.me/5571992407987" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span><small>WhatsApp</small><strong>(71) 99240-7987</strong></span></a>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="(71) 99240-7987" aria-label="Copiar WhatsApp para contratação direta">Copiar</button></li>
+              <li class="canal"><a href="mailto:nicollycosta.rh@gmail.com">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 6-10 7L2 6"/></svg></span>
+                <span><small>E-mail</small><strong>nicollycosta.rh<wbr>@gmail.com</strong></span></a>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="nicollycosta.rh@gmail.com" aria-label="Copiar e-mail para contratação direta">Copiar</button></li>
+            </ul>
+          </div>
         </div>
-        <div class="grupo" role="group" aria-labelledby="g-rhf">
-          <p class="grupo-tit" id="g-rhf"><span class="tag">RHF Talentos</span>Vagas e assuntos da RHF</p>
-          <ul class="canais">
-            <li class="canal"><a href="https://wa.me/5571994035394" target="_blank" rel="noopener noreferrer">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><small>WhatsApp</small><strong>(71) 99403-5394</strong></span></a></li>
-            <li class="canal"><a href="mailto:nicollycosta.rhf@gmail.com">
-              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-              <span><small>E-mail</small><strong>nicollycosta.rhf<wbr>@gmail.com</strong></span></a>
-              <button class="copiar" type="button" data-copiar="nicollycosta.rhf@gmail.com" aria-label="Copiar e-mail da RHF Talentos">Copiar</button></li>
-          </ul>
-        </div>
-        </div>
-        <div class="perfis">
-          <ul class="sociais" aria-label="Perfis profissionais">
-            <li><a class="social" href="https://www.linkedin.com/in/ncollycosta/" target="_blank" rel="noopener noreferrer me" aria-label="Acessar perfil profissional no LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
-            <li><a class="social" href="https://www.facebook.com/profile.php?id=61597166907959" target="_blank" rel="noopener noreferrer me" aria-label="Acessar perfil profissional no Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
-          </ul>
-          <a class="btn btn-linha btn-cv" href="curriculo-nicolly-costa.pdf" target="_blank" rel="noopener" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Baixar currículo</a>
+        <div class="dossie" role="group" aria-labelledby="g-rhf">
+          <p class="dossie-topo" id="g-rhf"><span class="dossie-aba">RHF Talentos</span><span class="dossie-lado">Vagas e assuntos da RHF</span></p>
+          <div class="dossie-corpo">
+            <ul class="canais">
+              <li class="canal"><a href="https://wa.me/5571994035394" target="_blank" rel="noopener noreferrer">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span><small>WhatsApp</small><strong>(71) 99403-5394</strong></span></a>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="(71) 99403-5394" aria-label="Copiar WhatsApp da RHF Talentos">Copiar</button></li>
+              <li class="canal"><a href="mailto:nicollycosta.rhf@gmail.com">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 6-10 7L2 6"/></svg></span>
+                <span><small>E-mail</small><strong>nicollycosta.rhf<wbr>@gmail.com</strong></span></a>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="nicollycosta.rhf@gmail.com" aria-label="Copiar e-mail da RHF Talentos">Copiar</button></li>
+            </ul>
+          </div>
         </div>
       </div>
-      <form id="form-contato" novalidate>
-        <p class="form-tit">Envie uma mensagem</p>
-        <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
-        <label>E-mail (opcional)<input type="email" name="email" autocomplete="email"></label>
-        <label>Empresa (opcional)<input type="text" name="empresa" autocomplete="organization"></label>
-        <label>Mensagem<textarea name="mensagem" required></textarea></label>
-        <div class="form-acoes">
-          <button class="btn btn-escuro" type="submit">Enviar pelo WhatsApp</button>
-          <button class="btn btn-contorno" type="button" id="form-email">Enviar por e-mail</button>
-        </div>
-        <p class="nota" id="form-nota" role="status">A mensagem abre pronta no WhatsApp ou no seu aplicativo de <span style="white-space:nowrap">e-mail</span>. É só confirmar o envio.</p>
-      </form>
+      <div class="perfis">
+        <ul class="sociais" aria-label="Perfis profissionais">
+          <li><a class="btn btn-contorno btn-quadrado" href="https://www.linkedin.com/in/ncollycosta/" target="_blank" rel="noopener noreferrer me" aria-label="Acessar perfil profissional no LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a class="btn btn-contorno btn-quadrado" href="https://www.facebook.com/profile.php?id=61597166907959" target="_blank" rel="noopener noreferrer me" aria-label="Acessar perfil profissional no Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+        </ul>
+        <a class="btn btn-contorno btn-cv" href="curriculo-nicolly-costa.pdf" target="_blank" rel="noopener" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Baixar currículo</a>
+      </div>
+    </div>
+
+    <div class="dossie form-dossie revelar" data-placa>
+      <div class="dossie-topo"><p class="dossie-aba">Mensagem direta</p></div>
+      <div class="dossie-corpo">
+        <form id="form-contato" novalidate>
+          <p class="form-tit">Envie uma mensagem</p>
+          <label>Nome<span class="campo"><input type="text" name="nome" autocomplete="name" required></span></label>
+          <label>E-mail (opcional)<span class="campo"><input type="email" name="email" autocomplete="email"></span></label>
+          <label>Empresa (opcional)<span class="campo"><input type="text" name="empresa" autocomplete="organization"></span></label>
+          <label>Mensagem<span class="campo"><textarea name="mensagem" required></textarea></span></label>
+          <div class="form-acoes">
+            <button class="btn btn-solido" type="submit">Enviar pelo WhatsApp</button>
+            <button class="btn btn-contorno" type="button" id="form-email">Enviar por e-mail</button>
+          </div>
+          <p class="nota" id="form-nota" role="status">A mensagem abre pronta no WhatsApp ou no seu aplicativo de <span style="white-space:nowrap">e-mail</span>. É só confirmar o envio.</p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -625,47 +681,65 @@ footer a:hover{color:var(--tinta)}
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Nicolly Costa · Recursos Humanos &amp; Recrutamento e Seleção · Brasil</p>
-    <nav aria-label="Links do rodapé">
-      <ul>
-        <li><a href="#inicio">Voltar ao topo ↑</a></li>
-        <li><a href="https://www.linkedin.com/in/ncollycosta/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://www.facebook.com/profile.php?id=61597166907959" target="_blank" rel="noopener noreferrer" aria-label="Acessar perfil profissional no Facebook">Facebook</a></li>
-        <li><a href="https://github.com/ncollycosta" target="_blank" rel="noopener me">GitHub</a></li>
-      </ul>
-    </nav>
+    <div>
+      <p>© 2026 Nicolly Costa · Recursos Humanos &amp; Recrutamento e Seleção · Brasil</p>
+      <nav aria-label="Links do rodapé">
+        <ul>
+          <li><a href="#inicio">Voltar ao topo ↑</a></li>
+          <li><a href="https://www.linkedin.com/in/ncollycosta/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597166907959" target="_blank" rel="noopener noreferrer" aria-label="Acessar perfil profissional no Facebook">Facebook</a></li>
+          <li><a href="https://github.com/ncollycosta" target="_blank" rel="noopener me">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
-
-<a class="wpp" id="wpp" href="https://wa.me/5571992407987?text=Ol%C3%A1%2C%20Nicolly%21%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20profissional%20em%20Recrutamento%20e%20Sele%C3%A7%C3%A3o.%20Voc%C3%AA%20teria%20disponibilidade%3F" target="_blank" rel="noopener" aria-label="Falar com Nicolly Costa pelo WhatsApp" aria-hidden="true" tabindex="-1">
-  <span class="wpp-rotulo">Fale comigo no WhatsApp</span>
-  <span class="wpp-bola"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.24-1.6a12.1 12.1 0 0 0 3.8.62C22.68 28.02 28 22.66 28 16.05 28 9.4 22.68 3 16.04 3zm0 22.82c-1.2 0-2.38-.22-3.5-.64l-.6-.22-4.9.95.98-4.73-.24-.62a9.7 9.7 0 0 1-.98-4.24c0-5.39 4.39-9.77 9.78-9.77 5.38 0 9.75 4.38 9.75 9.77 0 5.32-4.37 9.5-9.75 9.5zm5.36-7.3c-.29-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.15-.17.2-.35.22-.64.07-.29-.15-1.24-.46-2.36-1.46-.87-.77-1.46-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.44 0 1.44 1.05 2.83 1.2 3.03.15.2 2.06 3.15 5 4.42.7.3 1.24.48 1.67.62.7.22 1.34.19 1.84.12.56-.08 1.73-.71 1.97-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.34z"/></svg></span>
-</a>
 
 <script>
 (function(){
   var raiz=document.documentElement;raiz.classList.add('js');
   var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* DossierPanel: desenha aba, chanfro e placa num único traço, acompanhando o tamanho de cada ficha */
+  var NS='http://www.w3.org/2000/svg',paineis=[].slice.call(document.querySelectorAll('.dossie'));
+  function contorno(W,H,A,T,c){
+    var r=7,x1=W-.5,y1=H-.5,fim=' V'+(y1-c)+' L'+(x1-c)+' '+y1+' H'+(.5+r)+' Q.5 '+y1+' .5 '+(y1-r)+' Z';
+    if(!A)return 'M.5 '+(.5+r)+' Q.5 .5 '+(.5+r)+' .5 H'+(x1-r)+' Q'+x1+' .5 '+x1+' '+(.5+r)+fim;
+    var k=Math.round(T*.58),yb=T+.5,l=Math.sqrt(k*k+T*T),ux=r*k/l,uy=r*T/l;
+    return 'M.5 '+(.5+r)+' Q.5 .5 '+(.5+r)+' .5 H'+(A-r)+' Q'+A+' .5 '+(A+ux)+' '+(.5+uy)+
+      ' L'+(A+k-ux)+' '+(yb-uy)+' Q'+(A+k)+' '+yb+' '+(A+k+r)+' '+yb+' H'+(x1-r)+' Q'+x1+' '+yb+' '+x1+' '+(yb+r)+fim;
+  }
+  function peca(svg,classe){var p=document.createElementNS(NS,'path');p.setAttribute('class',classe);svg.appendChild(p);return p;}
+  function desenhar(d){
+    var W=d.offsetWidth,H=d.offsetHeight;if(!W||!H)return;
+    var svg=d.querySelector(':scope>.forma');
+    if(!svg){
+      svg=document.createElementNS(NS,'svg');svg.setAttribute('class','forma');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+      if(d.hasAttribute('data-placa'))peca(svg,'placa');
+      peca(svg,'corpo');d.insertBefore(svg,d.firstChild);d.classList.add('desenhado');
+    }
+    var aba=d.querySelector(':scope>.dossie-topo>.dossie-aba'),est=getComputedStyle(d);
+    var traco=contorno(W,H,aba?aba.offsetWidth:0,aba?aba.offsetHeight:0,parseFloat(est.getPropertyValue('--chanfro'))||20);
+    var placa=svg.querySelector('.placa'),o=parseFloat(est.getPropertyValue('--desloca'))||10;
+    svg.querySelector('.corpo').setAttribute('d',traco);
+    if(placa){placa.setAttribute('d',traco);placa.setAttribute('transform','translate('+o+' '+o+')');}
+  }
+  paineis.forEach(desenhar);
+  if('ResizeObserver' in window){
+    var ro=new ResizeObserver(function(es){es.forEach(function(e){desenhar(e.target.closest('.dossie'));});});
+    paineis.forEach(function(d){ro.observe(d);var a=d.querySelector('.dossie-aba');if(a)ro.observe(a);});
+  }else window.addEventListener('resize',function(){paineis.forEach(desenhar);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){paineis.forEach(desenhar);});
+
   /* Tema */
-  var grupo=document.querySelector('.tema'),ind=grupo.querySelector('.tema-ind'),bts=grupo.querySelectorAll('button'),meta=document.querySelector('meta[name=theme-color]'),atual=null;
-  function posicionar(t,animar){
-    var b=grupo.querySelector('button[data-tema="'+t+'"]'),l=b.offsetLeft,w=b.offsetWidth,gw=grupo.clientWidth,dir=atual&&t!==atual?(t==='claro'?1:-1):0;
-    if(!animar||!dir||reduz){ind.style.transition='none';}
-    else if(dir>0){ind.style.transition='right .26s cubic-bezier(.4,0,.2,1),left .3s cubic-bezier(.4,0,.2,1) .12s,background-color .3s';}
-    else{ind.style.transition='left .26s cubic-bezier(.4,0,.2,1),right .3s cubic-bezier(.4,0,.2,1) .12s,background-color .3s';}
-    ind.style.left=l+'px';ind.style.right=(gw-l-w)+'px';
-  }
-  function aplicar(t,animar){
+  var bt=document.getElementById('tema'),meta=document.querySelector('meta[name=theme-color]');
+  function aplicar(t){
     raiz.setAttribute('data-tema',t);
-    bts.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tema')===t?'true':'false');});
-    if(meta)meta.setAttribute('content',t==='escuro'?'#100E17':'#F4F3F7');
-    posicionar(t,animar);atual=t;
+    bt.setAttribute('aria-label',t==='escuro'?'Mudar para o tema claro':'Mudar para o tema escuro');
+    if(meta)meta.setAttribute('content',t==='escuro'?'#0D0C14':'#F4F3F7');
   }
-  aplicar(raiz.getAttribute('data-tema')||'claro',false);
-  bts.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-tema');if(t===atual)return;aplicar(t,true);try{localStorage.setItem('tema',t);}catch(e){}});});
-  window.addEventListener('resize',function(){posicionar(atual,false);});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){posicionar(atual,false);});
+  aplicar(raiz.getAttribute('data-tema')||'escuro');
+  bt.addEventListener('click',function(){var t=raiz.getAttribute('data-tema')==='escuro'?'claro':'escuro';aplicar(t);try{localStorage.setItem('tema',t);}catch(e){}});
 
   /* Menu móvel */
   var bm=document.querySelector('.btn-menu'),gav=document.getElementById('gaveta');
@@ -678,14 +752,11 @@ footer a:hover{color:var(--tinta)}
   gav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bm.getAttribute('aria-expanded')==='true'){menu(false);bm.focus();}});
 
-  /* Cabeçalho, seção ativa e WhatsApp */
-  var topo=document.getElementById('topo'),w=document.getElementById('wpp');
+  /* Seção ativa no menu */
   var links=[].slice.call(document.querySelectorAll('.menu a')),secoes=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function rolar(){
-    var y=window.scrollY;topo.classList.toggle('rolou',y>8);
-    var fim=y+window.innerHeight>=document.documentElement.scrollHeight-260;
-    w.classList.toggle('visivel',fim);w.setAttribute('aria-hidden',fim?'false':'true');w.tabIndex=fim?0:-1;
     var ativo=-1;secoes.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=window.innerHeight*0.35)ativo=i;});
+    if(document.getElementById('contato').getBoundingClientRect().top<=window.innerHeight*0.35)ativo=-1;
     links.forEach(function(a,i){if(i===ativo)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
   window.addEventListener('scroll',rolar,{passive:true});window.addEventListener('resize',rolar);rolar();
@@ -696,12 +767,14 @@ footer a:hover{color:var(--tinta)}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     itens.forEach(function(el){io.observe(el);});}
 
-  /* Copiar e-mail */
+  /* Copiar contato */
   document.querySelectorAll('[data-copiar]').forEach(function(b){
+    var volta;
     b.addEventListener('click',function(){
-      var txt=b.getAttribute('data-copiar'),ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar';},1800);};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){window.location.href='mailto:'+txt;});
-      else window.location.href='mailto:'+txt;
+      var txt=b.getAttribute('data-copiar'),destino=txt.indexOf('@')>-1?'mailto:'+txt:'tel:+55'+txt.replace(/\D/g,'');
+      var ok=function(){b.textContent='Copiado';b.classList.add('copiado');clearTimeout(volta);volta=setTimeout(function(){b.textContent='Copiar';b.classList.remove('copiado');},1800);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){window.location.href=destino;});
+      else window.location.href=destino;
     });
   });
 
@@ -710,7 +783,7 @@ footer a:hover{color:var(--tinta)}
   function avisar(txt,erro){nota.textContent=txt;nota.classList.toggle('erro',!!erro);}
   function valido(){
     if(form.checkValidity())return true;
-    var inv=form.querySelector(':invalid');
+    var inv=form.querySelector('input:invalid,textarea:invalid');
     avisar(inv&&inv.name==='email'?'Confira o e-mail ou deixe o campo em branco.':'Preencha seu nome e a mensagem para continuar.',true);
     if(inv)inv.focus();return false;
   }
