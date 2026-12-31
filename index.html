@@ -15,7 +15,7 @@
 <meta property="og:title" content="Nicolly Costa | Recursos Humanos e Recrutamento e Seleção">
 <meta property="og:description" content="Atração de talentos, triagem estratégica e conexão entre empresas e profissionais. Conheça a trajetória de Nicolly Costa.">
 <meta property="og:url" content="https://nicollycosta.com.br/">
-<meta property="og:image" content="https://nicollycosta.com.br/og-image.png">
+<meta property="og:image" content="https://nicollycosta.com.br/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção">
@@ -26,9 +26,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nicolly Costa | Recursos Humanos e Recrutamento e Seleção">
 <meta name="twitter:description" content="Atração de talentos, triagem estratégica e conexão entre empresas e profissionais.">
-<meta name="twitter:image" content="https://nicollycosta.com.br/og-image.png">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="twitter:image" content="https://nicollycosta.com.br/og-image.png?v=2">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('tema');}catch(e){}
 if(t!=='escuro'&&t!=='claro'){t='escuro';}
@@ -171,9 +171,7 @@ p{text-wrap:pretty}
 .topo{position:sticky;top:0;z-index:40;background:var(--fundo);border-bottom:1px solid var(--linha)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
 .marca{display:flex;align-items:center;gap:11px;font-family:var(--titulo);font-weight:600;color:var(--tinta);text-decoration:none;font-size:17px;white-space:nowrap}
-.marca .logo{width:32px;height:32px;flex:none}
-.marca .logo .fundo-logo{fill:var(--botao)}
-.marca .logo g{stroke:var(--botao-txt)}
+.marca .logo{width:44px;height:44px;flex:none}
 .menu{display:none;list-style:none;gap:8px}
 .menu a{position:relative;display:block;color:var(--suave);text-decoration:none;font-size:14.5px;padding:8px 12px;transition:color .2s}
 .menu a:hover,.menu a[aria-current="true"]{color:var(--tinta)}
@@ -352,8 +350,6 @@ footer a:hover{color:var(--acento)}
   .cab .desc{justify-self:end}
   .principios,.passos,.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
   .principios>:last-child,.trio>:last-child{grid-column:auto}
-  .principios>:not(:nth-child(3n))::before,.passos>:not(:nth-child(3n))::before,.trio>:not(:nth-child(3n))::before{content:"";position:absolute;left:100%;top:60%;width:var(--gap);height:1px;background:var(--linha)}
-  .principios>:not(:nth-child(3n))::after,.passos>:not(:nth-child(3n))::after,.trio>:not(:nth-child(3n))::after{content:"";position:absolute;left:calc(100% + var(--gap) / 2 - 3.5px);top:calc(60% - 3px);width:7px;height:7px;background:var(--linha-2);transform:rotate(45deg)}
   .sobre-grade{grid-template-columns:1.35fr 1fr}
   .exp-grade{grid-template-columns:.85fr 1.15fr}
   .exp-texto{position:sticky;top:108px}
@@ -371,12 +367,70 @@ footer a:hover{color:var(--acento)}
   .ic{width:34px;height:34px}
   .copiar{min-width:0;padding:0 11px}
 }
-@media (max-width:359px){.hero h1{font-size:34px}.topo .wrap{gap:8px}.topo-acoes{gap:6px}.marca{gap:8px;font-size:15px}}
+@media (max-width:359px){.hero h1{font-size:34px}.topo .wrap{gap:8px}.topo-acoes{gap:6px}.marca{gap:8px;font-size:15px}.marca .logo{width:38px;height:38px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .revelar{opacity:1;transform:none}
 }
+
+/* ---------- Cursor "Seta Chanfrada" (módulo isolado; cursor.js) ---------- */
+.cur-seta{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9999;opacity:0;
+  --cur-corpo:#F3F2F7;--cur-borda:#0D0C14;--cur-losango:#9688EB;--cur-losango-borda:#0D0C14}
+.cur-seta.is-on{opacity:1}
+.cur-seta svg{position:absolute;top:-2px;left:-2px;width:26px;height:26px;display:block;overflow:visible}
+.cur-corpo{fill:var(--cur-corpo);stroke:var(--cur-borda);stroke-width:1.35;stroke-linejoin:miter;stroke-miterlimit:4;transform-origin:3px 3px;transition:transform .07s ease-out}
+.cur-losango{fill:var(--cur-losango);stroke:var(--cur-losango-borda);stroke-width:.6;stroke-linejoin:miter;transition:transform .07s ease-out}
+.cur-seta.is-link .cur-losango{transform:translate(1.4px,1.4px)}
+/* botão claro: só no tema escuro ele é claro; no tema claro ele fica escuro e a seta principal já contrasta */
+html:not([data-tema="claro"]) .cur-seta.is-light{--cur-corpo:#0D0C14;--cur-borda:#9688EB;--cur-losango-borda:#26213A}
+.cur-seta.is-down .cur-corpo{transform:scale(.88)}
+.cur-seta.is-down .cur-losango{transform:translate(-.7px,-.7px)}
+.cur-seta.is-text{opacity:0}
+/* etiqueta em duas camadas: a borda de 1px continua no chanfro de 45° */
+.cur-etiqueta{position:absolute;top:22px;left:18px;display:none;padding:1px;background:#4E4570;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+.cur-etiqueta b{display:block;padding:3px 9px 4px;background:#1A1728;color:#F3F2F7;font:600 10px/14px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - 6.4px),calc(100% - 6.4px) 100%,0 100%)}
+.cur-seta.is-label .cur-etiqueta{display:block}
+.cur-seta.is-flip .cur-etiqueta{left:auto;right:8px}
+html.has-custom-cursor,html.has-custom-cursor *{cursor:none !important}
+html.has-custom-cursor :is(input,textarea,select,[contenteditable="true"]),html.has-custom-cursor [contenteditable="true"] *{cursor:text !important}
+@media print{.cur-seta{display:none}}
+
+/* ---------- Conectores com impulso (CSS puro, módulo isolado) ---------- */
+.card-connector{--cycle:3.2s;--ponta:rgba(243,242,247,.9);--pico:#F3F2F7;display:none}
+.connector-track{position:absolute;inset:50% 0 auto;height:4px;overflow:hidden;transform:translateY(-50%)}
+.connector-track::before{content:"";position:absolute;left:0;right:0;top:2px;height:1px;background:var(--linha)}
+/* top em 2,5px para o feixe de 1px cair exatamente em cima da linha */
+.connector-pulse{position:absolute;left:0;top:2.5px;width:100%;height:1px;opacity:0;transform:translate3d(-100%,-50%,0);
+  background:linear-gradient(90deg,transparent 0%,rgba(150,136,235,0) 15%,rgba(150,136,235,.72) 58%,var(--ponta) 84%,transparent 100%);
+  animation:energy-travel var(--cycle) linear var(--delay,0s) infinite}
+.connector-diamond{position:relative;z-index:2;flex:none;width:6px;height:6px;margin-top:1px;background:#7C70C4;transform:rotate(45deg);animation:diamond-surge var(--cycle) ease-out var(--delay,0s) infinite}
+.connector-diamond::after{content:"";position:absolute;inset:0;border:1px solid rgba(150,136,235,.85);opacity:0;animation:diamond-ping var(--cycle) ease-out var(--delay,0s) infinite}
+@keyframes energy-travel{
+  0%{transform:translate3d(-100%,-50%,0);opacity:1}
+  30%{transform:translate3d(100%,-50%,0);opacity:1}
+  30.01%,100%{transform:translate3d(100%,-50%,0);opacity:0}
+}
+@keyframes diamond-surge{
+  0%,5%,32%,100%{background:#7C70C4;transform:rotate(45deg) scale(1);box-shadow:none}
+  10%{background:var(--pico);transform:rotate(45deg) scale(1.2);box-shadow:0 0 5px rgba(150,136,235,.32)}
+  22%{background:#9688EB}
+}
+@keyframes diamond-ping{
+  0%,9.9%{opacity:0;transform:scale(1)}
+  10%{opacity:.32;transform:scale(1)}
+  28%,100%{opacity:0;transform:scale(2.1)}
+}
+/* abaixo de 768px os cards empilham e não há conector */
+@media (min-width:768px){
+  .card-connector{align-items:center;justify-content:center;position:absolute;left:100%;top:calc(60% - 16px);width:var(--gap);height:32px;pointer-events:none}
+  /* em duas colunas só o card da esquerda tem vizinho ao lado */
+  .grade>:nth-child(odd)>.card-connector{display:flex}
+}
+@media (min-width:960px){.grade>*>.card-connector{display:flex}}
+/* no tema claro a ponta branca sumiria no fundo: usa o roxo escuro */
+html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646BC}
+@media (prefers-reduced-motion:reduce){.connector-pulse,.connector-diamond,.connector-diamond::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -385,7 +439,7 @@ footer a:hover{color:var(--acento)}
 <header class="topo" id="topo">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Nicolly Costa, voltar ao início">
-      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path class="fundo-logo" d="M20 0H100V80L80 100H0V20Z"/><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(9 3)"><path d="M14 66V44a14 14 0 0 1 28 0v22"/><path d="M70 46.5a14 14 0 1 0 0 19"/></g></svg>
+      <svg class="logo" viewBox="274 259 1545 1545" aria-hidden="true"><path fill="#26213A" d="M369 452H1794V1637L1637 1794H369Z"/><path fill="#453C68" d="M334 269H914L983 381H1735V1576L1577 1734H299V305Z"/><path fill="#1A1728" d="M338.5 279.5H908L977 391.5H1724.5V1572L1572.5 1723.5H309.5V309.5Z"/><path fill="#9688EB" d="M309.5 332H940L946 341.5H309.5Z"/><path fill="#9688EB" d="M1018 746A353 353 0 0 0 885 980L977 1101A271 271 0 0 1 1018 863ZM1137 685A353 353 0 0 1 1493 782L1435 839A271 271 0 0 0 1137 771ZM1137 1361A353 353 0 0 0 1493 1265L1435 1208A271 271 0 0 1 1137 1275ZM1441 960Q1463 1002 1504.5 1023.5Q1463 1045 1441 1087Q1419 1045 1377.5 1023.5Q1419 1002 1441 960Z"/><path fill="#F2F1F7" d="M543 678H606L1018 1213V936A235.5 235.5 0 0 1 1100 832V1369H1037L626 838V1369H543ZM1018 678H1100V789A271 271 0 0 0 1018 863Z"/></svg>
       Nicolly Costa
     </a>
     <nav aria-label="Navegação principal">
@@ -436,7 +490,7 @@ footer a:hover{color:var(--acento)}
             <h1 id="titulo-principal">Nicolly Costa <span>Recrutamento e Seleção</span></h1>
             <p class="lead">Profissional de Recursos Humanos que encontra, avalia e aproxima os profissionais certos das empresas certas, com busca ativa, triagem criteriosa e um processo transparente.</p>
             <div class="acoes">
-              <a class="btn btn-solido" href="#contato">Entrar em contato</a>
+              <a class="btn btn-solido" data-cursor="light" href="#contato">Entrar em contato</a>
             </div>
           </div>
           <div class="hero-foto">
@@ -455,11 +509,11 @@ footer a:hover{color:var(--acento)}
       <article class="dossie com-num vivo revelar">
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">01</span>
         <div class="dossie-corpo"><span class="rotulo">Princípio 01</span><h3>Gente no centro, processo bem feito</h3><p>Escuta e retorno ao candidato, com critérios claros e comunicação constante com o gestor.</p></div>
-      </article>
+      <span class="card-connector" aria-hidden="true" style="--delay:0s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></article>
       <article class="dossie com-num vivo revelar">
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">02</span>
         <div class="dossie-corpo"><span class="rotulo">Princípio 02</span><h3>Busca ativa, triagem criteriosa</h3><p>Checagem de dados antes de cada abordagem, para entregar perfis alinhados ao que a vaga pede.</p></div>
-      </article>
+      <span class="card-connector" aria-hidden="true" style="--delay:.8s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></article>
       <article class="dossie com-num vivo revelar">
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">03</span>
         <div class="dossie-corpo"><span class="rotulo">Princípio 03</span><h3>Funil organizado e rastreável</h3><p>Status, histórico e próximos passos registrados, para o gestor acompanhar cada etapa.</p></div>
@@ -541,11 +595,11 @@ footer a:hover{color:var(--acento)}
       <p class="desc">Seis etapas claras, para o gestor saber o que acontece em cada fase da vaga.</p>
     </div>
     <ol class="grade passos">
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">01</span><div class="dossie-corpo"><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></div></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">02</span><div class="dossie-corpo"><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">01</span><div class="dossie-corpo"><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></div><span class="card-connector" aria-hidden="true" style="--delay:0s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">02</span><div class="dossie-corpo"><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></div><span class="card-connector" aria-hidden="true" style="--delay:.8s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
       <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">03</span><div class="dossie-corpo"><h3>Triagem estratégica</h3><p>Análise de currículos pelos requisitos da vaga e checagem de dados antes do contato.</p></div></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">04</span><div class="dossie-corpo"><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></div></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">05</span><div class="dossie-corpo"><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">04</span><div class="dossie-corpo"><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></div><span class="card-connector" aria-hidden="true" style="--delay:1.6s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">05</span><div class="dossie-corpo"><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></div><span class="card-connector" aria-hidden="true" style="--delay:2.4s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
       <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">06</span><div class="dossie-corpo"><h3>Funil organizado</h3><p>Registro de status, histórico e próximos passos, para o gestor acompanhar cada etapa.</p></div></li>
     </ol>
   </div>
@@ -595,12 +649,12 @@ footer a:hover{color:var(--acento)}
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">01</span>
         <div class="dossie-corpo"><h3>Técnicas de R&amp;S</h3>
         <ul class="chips"><li>Hunting / Sourcing</li><li>Triagem de currículos</li><li>Entrevista por competências</li><li>Employer Branding</li><li>Análise de perfil comportamental</li><li>Alinhamento de perfil com gestores</li></ul></div>
-      </div>
+      <span class="card-connector" aria-hidden="true" style="--delay:0s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></div>
       <div class="dossie com-num revelar">
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">02</span>
         <div class="dossie-corpo"><h3>Ferramentas e tecnologia</h3>
         <ul class="chips"><li>LinkedIn</li><li>Plataformas de vagas</li><li>Planilhas de acompanhamento</li><li>WhatsApp Business</li><li>Excel (intermediário)</li><li>Google Planilhas</li><li>PowerPoint (avançado)</li><li>Google Drive</li><li>Power BI (em estudo)</li></ul></div>
-      </div>
+      <span class="card-connector" aria-hidden="true" style="--delay:.8s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></div>
       <div class="dossie com-num revelar">
         <div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">03</span>
         <div class="dossie-corpo"><h3>Soft skills</h3>
@@ -624,11 +678,11 @@ footer a:hover{color:var(--acento)}
               <li class="canal"><a href="https://wa.me/5571992407987" target="_blank" rel="noopener noreferrer">
                 <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
                 <span><small>WhatsApp</small><strong>(71) 99240-7987</strong></span></a>
-                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="(71) 99240-7987" aria-label="Copiar WhatsApp para contratação direta">Copiar</button></li>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-cursor-label="Copiar" data-copiar="(71) 99240-7987" aria-label="Copiar WhatsApp para contratação direta">Copiar</button></li>
               <li class="canal"><a href="mailto:nicollycosta.rh@gmail.com">
                 <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 6-10 7L2 6"/></svg></span>
                 <span><small>E-mail</small><strong>nicollycosta.rh<wbr>@gmail.com</strong></span></a>
-                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="nicollycosta.rh@gmail.com" aria-label="Copiar e-mail para contratação direta">Copiar</button></li>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-cursor-label="Copiar" data-copiar="nicollycosta.rh@gmail.com" aria-label="Copiar e-mail para contratação direta">Copiar</button></li>
             </ul>
           </div>
         </div>
@@ -639,11 +693,11 @@ footer a:hover{color:var(--acento)}
               <li class="canal"><a href="https://wa.me/5571994035394" target="_blank" rel="noopener noreferrer">
                 <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
                 <span><small>WhatsApp</small><strong>(71) 99403-5394</strong></span></a>
-                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="(71) 99403-5394" aria-label="Copiar WhatsApp da RHF Talentos">Copiar</button></li>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-cursor-label="Copiar" data-copiar="(71) 99403-5394" aria-label="Copiar WhatsApp da RHF Talentos">Copiar</button></li>
               <li class="canal"><a href="mailto:nicollycosta.rhf@gmail.com">
                 <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 6-10 7L2 6"/></svg></span>
                 <span><small>E-mail</small><strong>nicollycosta.rhf<wbr>@gmail.com</strong></span></a>
-                <button class="btn btn-contorno btn-peq copiar" type="button" data-copiar="nicollycosta.rhf@gmail.com" aria-label="Copiar e-mail da RHF Talentos">Copiar</button></li>
+                <button class="btn btn-contorno btn-peq copiar" type="button" data-cursor-label="Copiar" data-copiar="nicollycosta.rhf@gmail.com" aria-label="Copiar e-mail da RHF Talentos">Copiar</button></li>
             </ul>
           </div>
         </div>
@@ -667,7 +721,7 @@ footer a:hover{color:var(--acento)}
           <label>Empresa (opcional)<span class="campo"><input type="text" name="empresa" autocomplete="organization"></span></label>
           <label>Mensagem<span class="campo"><textarea name="mensagem" required></textarea></span></label>
           <div class="form-acoes">
-            <button class="btn btn-solido" type="submit">Enviar pelo WhatsApp</button>
+            <button class="btn btn-solido" data-cursor="light" type="submit">Enviar pelo WhatsApp</button>
             <button class="btn btn-contorno" type="button" id="form-email">Enviar por e-mail</button>
           </div>
           <p class="nota" id="form-nota" role="status">A mensagem abre pronta no WhatsApp ou no seu aplicativo de <span style="white-space:nowrap">e-mail</span>. É só confirmar o envio.</p>
@@ -772,7 +826,7 @@ footer a:hover{color:var(--acento)}
     var volta;
     b.addEventListener('click',function(){
       var txt=b.getAttribute('data-copiar'),destino=txt.indexOf('@')>-1?'mailto:'+txt:'tel:+55'+txt.replace(/\D/g,'');
-      var ok=function(){b.textContent='Copiado';b.classList.add('copiado');clearTimeout(volta);volta=setTimeout(function(){b.textContent='Copiar';b.classList.remove('copiado');},1800);};
+      var ok=function(){b.textContent='Copiado';b.classList.add('copiado');b.setAttribute('data-cursor-label','Copiado');clearTimeout(volta);volta=setTimeout(function(){b.textContent='Copiar';b.classList.remove('copiado');b.setAttribute('data-cursor-label','Copiar');},1800);};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){window.location.href=destino;});
       else window.location.href=destino;
     });
@@ -801,6 +855,51 @@ footer a:hover{color:var(--acento)}
     window.location.href='mailto:nicollycosta.rh@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(d.mensagem+'\n\n'+d.nome+(d.email?'\n'+d.email:'')+(d.empresa?'\n'+d.empresa:''));
     avisar('Abrindo seu e-mail. Se nada aparecer, use o botão do WhatsApp.');
   });
+})();
+</script>
+<script>
+/* Cursor "Seta Chanfrada": segue o mouse no próprio evento, sem atraso. Só em mouse/touchpad e sem "reduzir movimento". */
+(function(){
+  if(!window.matchMedia)return;
+  var fino=matchMedia('(hover: hover) and (pointer: fine)'),calmo=matchMedia('(prefers-reduced-motion: reduce)');
+  var raiz=document.documentElement,el=null,rotulo=null,x=0,y=0;
+  var CAMPO='input,textarea,select,[contenteditable="true"]';
+  function pode(){return fino.matches&&!calmo.matches;}
+  function liga(nome,v){el.classList.toggle(nome,!!v);}
+  function criar(){
+    el=document.createElement('div');el.className='cur-seta';el.setAttribute('aria-hidden','true');
+    el.innerHTML='<svg width="26" height="26" viewBox="0 0 26 26"><path class="cur-corpo" d="M3 3 L20.5 10.5 L15.5 12.7 L12.7 15.5 L10.5 20.5 Z"/><path class="cur-losango" d="M18.5 15.7 L21.3 18.5 L18.5 21.3 L15.7 18.5 Z"/></svg><span class="cur-etiqueta"><b></b></span>';
+    rotulo=el.querySelector('b');document.body.appendChild(el);
+  }
+  function estado(t){
+    function perto(s){return t&&t.closest?t.closest(s):null;}
+    var com=perto('[data-cursor-label]'),texto=com?com.getAttribute('data-cursor-label'):'';
+    liga('is-text',perto(CAMPO));
+    liga('is-link',perto('a,button,[role="button"]'));
+    liga('is-light',perto('[data-cursor="light"]'));
+    if(rotulo.textContent!==texto)rotulo.textContent=texto;
+    liga('is-label',texto);
+    liga('is-flip',raiz.clientWidth-x<110);
+  }
+  function sincronizar(){if(el&&el.classList.contains('is-on'))estado(document.elementFromPoint(x,y));}
+  function esconder(){if(el){liga('is-on',false);liga('is-down',false);}raiz.classList.remove('has-custom-cursor');}
+  document.addEventListener('mousemove',function(e){
+    if(!pode())return;
+    if(!el)criar();
+    x=e.clientX;y=e.clientY;
+    el.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    liga('is-on',true);raiz.classList.add('has-custom-cursor');
+    estado(e.target);
+  },{passive:true});
+  document.addEventListener('mousedown',function(e){if(el&&e.button===0)liga('is-down',true);},true);
+  ['mouseup','dragend','contextmenu'].forEach(function(t){document.addEventListener(t,function(){if(el)liga('is-down',false);},true);});
+  document.addEventListener('scroll',sincronizar,{passive:true,capture:true});
+  document.addEventListener('click',function(){setTimeout(sincronizar,0);},true);
+  /* o botão Copiar troca a etiqueta um instante depois do clique */
+  if(window.MutationObserver)new MutationObserver(sincronizar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-cursor-label']});
+  raiz.addEventListener('mouseleave',esconder);
+  window.addEventListener('blur',esconder);
+  [fino,calmo].forEach(function(m){if(m.addEventListener)m.addEventListener('change',function(){if(!pode())esconder();});});
 })();
 </script>
 </body>
