@@ -15,7 +15,7 @@
 <meta property="og:title" content="Nicolly Costa | Recursos Humanos e Recrutamento e Seleção">
 <meta property="og:description" content="Atração de talentos, triagem estratégica e conexão entre empresas e profissionais. Conheça a trajetória de Nicolly Costa.">
 <meta property="og:url" content="https://nicollycosta.com.br/">
-<meta property="og:image" content="https://nicollycosta.com.br/og-image.png?v=2">
+<meta property="og:image" content="https://nicollycosta.com.br/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nicolly Costa | Recursos Humanos e Recrutamento e Seleção">
 <meta name="twitter:description" content="Atração de talentos, triagem estratégica e conexão entre empresas e profissionais.">
-<meta name="twitter:image" content="https://nicollycosta.com.br/og-image.png?v=2">
+<meta name="twitter:image" content="https://nicollycosta.com.br/og-image.png?v=3">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <script>
@@ -36,18 +36,20 @@ document.documentElement.setAttribute('data-tema',t);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="nicolly-costa-recorte.webp">
+<link rel="preload" as="image" href="nicolly-costa-retrato.webp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {"@type": "WebSite", "@id": "https://nicollycosta.com.br/#site", "url": "https://nicollycosta.com.br/", "name": "Nicolly Costa", "inLanguage": "pt-BR"},
     {
       "@type": "ProfilePage",
       "@id": "https://nicollycosta.com.br/#pagina",
       "url": "https://nicollycosta.com.br/",
       "name": "Nicolly Costa | Recursos Humanos e Recrutamento e Seleção",
       "inLanguage": "pt-BR",
+      "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nicollycosta.com.br/logo-google.png", "width": 1200, "height": 1200},
       "dateModified": "2026-12-30",
       "mainEntity": {"@id": "https://nicollycosta.com.br/#nicolly"}
     },
@@ -59,7 +61,7 @@ document.documentElement.setAttribute('data-tema',t);})();
       "jobTitle": "Headhunter na RHF Talentos | Recrutamento e Seleção",
       "description": "Profissional de Recursos Humanos com foco em Recrutamento e Seleção, hunting, triagem de currículos e entrevistas por competências.",
       "url": "https://nicollycosta.com.br/",
-      "image": "https://nicollycosta.com.br/nicolly-costa.jpg",
+      "image": "https://nicollycosta.com.br/logo-google.png",
       "email": "mailto:nicollycosta.rh@gmail.com",
       "telephone": "+55-71-99240-7987",
       "address": {"@type": "PostalAddress", "addressCountry": "BR"},
@@ -98,7 +100,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--fundo)}
 body{font-family:var(--corpo);color:var(--tinta);background:var(--fundo);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,28px)}
 .pular{position:absolute;left:-999px;top:8px;background:var(--botao);color:var(--botao-txt);padding:10px 16px;z-index:60}
 .pular:focus{left:12px}
@@ -144,10 +147,8 @@ p{text-wrap:pretty}
 .btn-contorno{background:var(--linha);color:var(--tinta)}
 .btn-contorno::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--sob);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%)}
 .btn-contorno:hover{background:var(--acento)}
-.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--acento)}
-.btn-cta:focus-visible{box-shadow:inset 0 0 0 2px var(--tinta)}
-.btn-contorno:focus-visible{background:var(--acento);box-shadow:none}
-.btn-contorno:focus-visible::before{inset:2px}
+/* foco por teclado: o chanfro fica reto só enquanto focado, para o contorno aparecer inteiro */
+.btn:focus-visible,.btn:focus-visible::before{clip-path:none}
 .btn-peq{--c:9px;min-height:38px;padding:0 15px;font-size:12.5px}
 .btn-quadrado{width:44px;min-height:44px;padding:0}
 .btn-quadrado svg{width:18px;height:18px}
@@ -195,7 +196,7 @@ p{text-wrap:pretty}
 .btn-tema::before{display:none}
 .btn-tema:hover{background:transparent;color:var(--tinta)}
 .btn-tema,.btn-tema:focus-visible{clip-path:none;border:0}
-.btn-tema:focus-visible{background:transparent;color:var(--tinta);outline:2px solid var(--acento);outline-offset:0}
+.btn-tema:focus-visible{background:transparent;color:var(--tinta)}
 
 /* ---------- Hero ---------- */
 .hero{padding-top:clamp(20px,3.4vw,42px)}
@@ -213,9 +214,9 @@ p{text-wrap:pretty}
 .hero-foto{align-self:center;justify-self:center;width:min(100%,340px);position:relative;isolation:isolate;margin-right:var(--desloca);--c:44px}
 .hero-foto::before{content:"";position:absolute;inset:var(--desloca) calc(var(--desloca) * -1) calc(var(--desloca) * -1) var(--desloca);background:var(--placa-retrato);z-index:-1;
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
-.retrato{position:relative;aspect-ratio:10/13;background:var(--linha);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.retrato{position:relative;aspect-ratio:3/4;background:var(--linha);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
 .retrato-dentro{position:absolute;inset:1px;overflow:hidden;background:var(--retrato);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%)}
-.retrato img{position:absolute;left:50%;bottom:0;height:93%;width:auto;max-width:none;transform:translateX(-50%)}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .fatos{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:var(--degrau);border-top:1px solid var(--linha);margin:0 1px 1px;padding:20px clamp(20px,4vw,40px) 22px;border-radius:0 0 0 6px}
 .fatos li{display:flex;align-items:center;gap:14px}
 .fatos li+li::before{content:none}
@@ -302,7 +303,9 @@ form{display:grid;gap:15px}
 label{font-size:13px;font-weight:500;color:var(--suave);display:grid;gap:7px}
 .campo{--c:12px;display:block;padding:1px;background:var(--linha);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);transition:background-color .2s}
 .campo:hover{background:var(--linha-2)}
-.campo:focus-within{background:var(--acento)}
+/* foco no campo: borda de 2px que acompanha o chanfro, sem mexer no layout */
+.campo:focus-within{background:var(--acento);padding:2px;margin:-1px}
+.campo:focus-within>input,.campo:focus-within>textarea{clip-path:polygon(0 0,calc(100% - 10.8px) 0,100% 10.8px,100% 100%,0 100%)}
 input,textarea{display:block;width:100%;border:0;outline:0;border-radius:0;font:inherit;font-weight:400;font-size:16px;color:var(--tinta);background:var(--campo);padding:11px 14px;
   clip-path:polygon(0 0,calc(100% - 11.4px) 0,100% 11.4px,100% 100%,0 100%)}
 input:focus-visible,textarea:focus-visible{outline:0}
@@ -373,9 +376,19 @@ footer a:hover{color:var(--acento)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .revelar{opacity:1;transform:none}
 }
+/* ---------- Alto contraste ---------- */
+@media (forced-colors:active){
+  .dossie>.forma .corpo{fill:Canvas;stroke:CanvasText}
+  .forma .placa,.forma .placa-2{fill:Canvas}
+  .btn,.btn-tema,.btn-tema:focus-visible{clip-path:none;border:1px solid ButtonText}
+  .btn::before{display:none}
+  .campo,.campo:focus-within{clip-path:none;padding:0;margin:0;border:1px solid CanvasText}
+  .campo>input,.campo>textarea,.campo:focus-within>input,.campo:focus-within>textarea{clip-path:none}
+  .campo:focus-within{outline:2px solid Highlight;outline-offset:2px}
+}
 
 /* ---------- Cursor "Seta Chanfrada" (módulo isolado; cursor.js) ---------- */
-.cur-seta{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9999;opacity:0;
+.cur-seta{display:none;position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:9999;opacity:0;
   --cur-corpo:#F3F2F7;--cur-borda:#0D0C14;--cur-losango:#9688EB;--cur-losango-borda:#0D0C14}
 .cur-seta.is-on{opacity:1}
 .cur-seta svg{position:absolute;top:-2px;left:-2px;width:26px;height:26px;display:block;overflow:visible}
@@ -392,29 +405,65 @@ html:not([data-tema="claro"]) .cur-seta.is-light{--cur-corpo:#0D0C14;--cur-borda
 .cur-etiqueta b{display:block;padding:3px 9px 4px;background:#1A1728;color:#F3F2F7;font:600 10px/14px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - 6.4px),calc(100% - 6.4px) 100%,0 100%)}
 .cur-seta.is-label .cur-etiqueta{display:block}
 .cur-seta.is-flip .cur-etiqueta{left:auto;right:8px}
-html.has-custom-cursor,html.has-custom-cursor *{cursor:none !important}
-html.has-custom-cursor :is(input,textarea,select,[contenteditable="true"]),html.has-custom-cursor [contenteditable="true"] *{cursor:text !important}
+/* só com mouse ou touchpad, e nunca em alto contraste */
+@media (hover:hover) and (pointer:fine){
+  .cur-seta{display:block}
+  html.has-custom-cursor,html.has-custom-cursor *{cursor:none !important}
+  html.has-custom-cursor :is(input,textarea,select,[contenteditable="true"]),html.has-custom-cursor [contenteditable="true"] *{cursor:text !important}
+}
+@media (forced-colors:active){
+  .cur-seta{display:none !important}
+  html.has-custom-cursor,html.has-custom-cursor *{cursor:revert !important}
+}
 @media print{.cur-seta{display:none}}
-
-/* ---------- Conectores com impulso (CSS puro, módulo isolado) ---------- */
-.card-connector{--cycle:3.2s;--ponta:rgba(243,242,247,.9);--pico:#F3F2F7;display:none}
-.connector-track{position:absolute;inset:50% 0 auto;height:4px;overflow:hidden;transform:translateY(-50%)}
-.connector-track::before{content:"";position:absolute;left:0;right:0;top:2px;height:1px;background:var(--linha)}
+/* ---------- Conectores com impulso (só transform e opacity, módulo isolado) ---------- */
+.card-connector{
+  --connector-cycle:3.2s;
+  --connector-line:var(--linha);
+  --connector-base:#7C70C4;                  /* Lavanda */
+  --connector-peak:#F3F2F7;                  /* Gelo */
+  --connector-beam:rgba(150,136,235,.72);
+  --connector-beam-fade:rgba(150,136,235,0);
+  --connector-tip:rgba(243,242,247,.9);
+  --connector-halo:rgba(150,136,235,.32);
+  --connector-ring:rgba(150,136,235,.85);
+  display:none;contain:layout style}
+/* no tema claro a ponta branca sumiria no fundo: usa o roxo escuro */
+html[data-tema="claro"] .card-connector{--connector-peak:#5646BC;--connector-tip:rgba(86,70,188,.9)}
+.connector-track{position:absolute;inset:50% 0 auto;height:4px;overflow:hidden;transform:translateY(-50%);contain:layout style paint}
+.connector-track::before{content:"";position:absolute;left:0;right:0;top:2px;height:1px;background:var(--connector-line)}
 /* top em 2,5px para o feixe de 1px cair exatamente em cima da linha */
 .connector-pulse{position:absolute;left:0;top:2.5px;width:100%;height:1px;opacity:0;transform:translate3d(-100%,-50%,0);
-  background:linear-gradient(90deg,transparent 0%,rgba(150,136,235,0) 15%,rgba(150,136,235,.72) 58%,var(--ponta) 84%,transparent 100%);
-  animation:energy-travel var(--cycle) linear var(--delay,0s) infinite}
-.connector-diamond{position:relative;z-index:2;flex:none;width:6px;height:6px;margin-top:1px;background:#7C70C4;transform:rotate(45deg);animation:diamond-surge var(--cycle) ease-out var(--delay,0s) infinite}
-.connector-diamond::after{content:"";position:absolute;inset:0;border:1px solid rgba(150,136,235,.85);opacity:0;animation:diamond-ping var(--cycle) ease-out var(--delay,0s) infinite}
+  background:linear-gradient(90deg,transparent 0%,var(--connector-beam-fade) 15%,var(--connector-beam) 58%,var(--connector-tip) 84%,transparent 100%)}
+.connector-diamond{position:relative;z-index:2;flex:none;width:6px;height:6px;margin-top:1px;background:var(--connector-base);transform:rotate(45deg) scale(1)}
+/* pico claro + micro-halo: parados no ::before, só a opacidade muda */
+.connector-diamond::before{content:"";position:absolute;inset:0;background:var(--connector-peak);box-shadow:0 0 5px var(--connector-halo);opacity:0}
+.connector-diamond::after{content:"";position:absolute;inset:0;border:1px solid var(--connector-ring);opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+  .connector-pulse{will-change:transform,opacity;animation:energy-travel var(--connector-cycle) linear var(--delay,0s) infinite}
+  .connector-diamond{will-change:transform;animation:diamond-surge var(--connector-cycle) ease-out var(--delay,0s) infinite}
+  .connector-diamond::before{will-change:opacity;animation:diamond-peak var(--connector-cycle) ease-out var(--delay,0s) infinite}
+  .connector-diamond::after{will-change:transform,opacity;animation:diamond-ping var(--connector-cycle) ease-out var(--delay,0s) infinite}
+  .is-tab-hidden .connector-pulse,.is-tab-hidden .connector-diamond,.is-tab-hidden .connector-diamond::before,.is-tab-hidden .connector-diamond::after{animation-play-state:paused}
+}
+/* movimento reduzido: só o trilho e o losango, parados */
+@media (prefers-reduced-motion:reduce){
+  .connector-pulse,.connector-diamond::before,.connector-diamond::after{display:none}
+}
 @keyframes energy-travel{
   0%{transform:translate3d(-100%,-50%,0);opacity:1}
   30%{transform:translate3d(100%,-50%,0);opacity:1}
   30.01%,100%{transform:translate3d(100%,-50%,0);opacity:0}
 }
 @keyframes diamond-surge{
-  0%,5%,32%,100%{background:#7C70C4;transform:rotate(45deg) scale(1);box-shadow:none}
-  10%{background:var(--pico);transform:rotate(45deg) scale(1.2);box-shadow:0 0 5px rgba(150,136,235,.32)}
-  22%{background:#9688EB}
+  0%,5%,32%,100%{transform:rotate(45deg) scale(1)}
+  10%{transform:rotate(45deg) scale(1.2)}
+}
+@keyframes diamond-peak{
+  0%,5%,32%,100%{opacity:0}
+  10%{opacity:1}
+  22%{opacity:.3}
 }
 @keyframes diamond-ping{
   0%,9.9%{opacity:0;transform:scale(1)}
@@ -428,9 +477,19 @@ html.has-custom-cursor :is(input,textarea,select,[contenteditable="true"]),html.
   .grade>:nth-child(odd)>.card-connector{display:flex}
 }
 @media (min-width:960px){.grade>*>.card-connector{display:flex}}
-/* no tema claro a ponta branca sumiria no fundo: usa o roxo escuro */
-html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646BC}
-@media (prefers-reduced-motion:reduce){.connector-pulse,.connector-diamond,.connector-diamond::after{animation:none!important}}
+/* alto contraste: cores do sistema */
+@media (forced-colors:active){
+  .card-connector,html[data-tema="claro"] .card-connector{forced-color-adjust:none;--connector-line:CanvasText;--connector-base:CanvasText;--connector-peak:CanvasText;--connector-beam:CanvasText;--connector-beam-fade:transparent;--connector-tip:CanvasText;--connector-halo:transparent;--connector-ring:CanvasText}
+}
+
+/* ---------- Botão de som (módulo isolado; som.js) ---------- */
+.topo .btn-som{--sob:var(--ficha);width:38px;min-height:38px;flex:none}
+.btn-som .ondas{stroke:var(--acento)}
+.btn-som .mudo{stroke:var(--suave);display:none}
+.btn-som[aria-pressed="false"] .ondas{display:none}
+.btn-som[aria-pressed="false"] .mudo{display:block}
+.topo .btn-som[aria-pressed="true"]{background:var(--linha-2)}
+.topo .btn-som:hover{background:var(--acento)}
 </style>
 </head>
 <body>
@@ -494,7 +553,7 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
             </div>
           </div>
           <div class="hero-foto">
-            <div class="retrato"><div class="retrato-dentro"><img src="nicolly-costa-recorte.webp" width="909" height="913" alt="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção" fetchpriority="high"></div></div>
+            <div class="retrato"><div class="retrato-dentro"><img src="nicolly-costa-retrato.webp" width="900" height="1200" alt="Retrato de Nicolly Costa" loading="eager" decoding="async" fetchpriority="high"></div></div>
           </div>
         <ul class="fatos">
           <li><div><strong>R&amp;S</strong><span>Hunting e triagem</span></div></li>
@@ -595,12 +654,12 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
       <p class="desc">Seis etapas claras, para o gestor saber o que acontece em cada fase da vaga.</p>
     </div>
     <ol class="grade passos">
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">01</span><div class="dossie-corpo"><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></div><span class="card-connector" aria-hidden="true" style="--delay:0s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">02</span><div class="dossie-corpo"><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></div><span class="card-connector" aria-hidden="true" style="--delay:.8s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">03</span><div class="dossie-corpo"><h3>Triagem estratégica</h3><p>Análise de currículos pelos requisitos da vaga e checagem de dados antes do contato.</p></div></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">04</span><div class="dossie-corpo"><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></div><span class="card-connector" aria-hidden="true" style="--delay:1.6s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">05</span><div class="dossie-corpo"><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></div><span class="card-connector" aria-hidden="true" style="--delay:2.4s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
-      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num">06</span><div class="dossie-corpo"><h3>Funil organizado</h3><p>Registro de status, histórico e próximos passos, para o gestor acompanhar cada etapa.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">01</span><div class="dossie-corpo"><h3>Alinhamento com o gestor</h3><p>Entendo a vaga, o perfil ideal, a região e os critérios eliminatórios antes de iniciar a busca.</p></div><span class="card-connector" aria-hidden="true" style="--delay:0s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">02</span><div class="dossie-corpo"><h3>Hunting e sourcing</h3><p>Busca ativa em redes profissionais e bases públicas, com filtros por perfil, experiência e localidade.</p></div><span class="card-connector" aria-hidden="true" style="--delay:.8s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">03</span><div class="dossie-corpo"><h3>Triagem estratégica</h3><p>Análise de currículos pelos requisitos da vaga e checagem de dados antes do contato.</p></div></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">04</span><div class="dossie-corpo"><h3>Abordagem e entrevistas</h3><p>Contato personalizado, pré-qualificação e entrevista por competências.</p></div><span class="card-connector" aria-hidden="true" style="--delay:1.6s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">05</span><div class="dossie-corpo"><h3>Agendamento com o cliente</h3><p>Encaminhamento dos candidatos aprovados na triagem para reuniões com a empresa contratante.</p></div><span class="card-connector" aria-hidden="true" style="--delay:2.4s"><span class="connector-track"><span class="connector-pulse"></span></span><span class="connector-diamond"></span></span></li>
+      <li class="dossie com-num vivo revelar"><div class="dossie-topo"><div class="dossie-aba vazia"></div></div><span class="num" aria-hidden="true">06</span><div class="dossie-corpo"><h3>Funil organizado</h3><p>Registro de status, histórico e próximos passos, para o gestor acompanhar cada etapa.</p></div></li>
     </ol>
   </div>
 </section>
@@ -813,7 +872,9 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
     if(document.getElementById('contato').getBoundingClientRect().top<=window.innerHeight*0.35)ativo=-1;
     links.forEach(function(a,i){if(i===ativo)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
-  window.addEventListener('scroll',rolar,{passive:true});window.addEventListener('resize',rolar);rolar();
+  var quadroMenu=0;
+  function pedirRolar(){if(!quadroMenu)quadroMenu=requestAnimationFrame(function(){quadroMenu=0;rolar();});}
+  window.addEventListener('scroll',pedirRolar,{passive:true});window.addEventListener('resize',pedirRolar,{passive:true});rolar();
 
   /* Entrada suave */
   var itens=document.querySelectorAll('.revelar');
@@ -822,11 +883,12 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
     itens.forEach(function(el){io.observe(el);});}
 
   /* Copiar contato */
+  var leitor=document.createElement('span');leitor.className='so-leitor';leitor.setAttribute('role','status');document.body.appendChild(leitor);
   document.querySelectorAll('[data-copiar]').forEach(function(b){
     var volta;
     b.addEventListener('click',function(){
       var txt=b.getAttribute('data-copiar'),destino=txt.indexOf('@')>-1?'mailto:'+txt:'tel:+55'+txt.replace(/\D/g,'');
-      var ok=function(){b.textContent='Copiado';b.classList.add('copiado');b.setAttribute('data-cursor-label','Copiado');clearTimeout(volta);volta=setTimeout(function(){b.textContent='Copiar';b.classList.remove('copiado');b.setAttribute('data-cursor-label','Copiar');},1800);};
+      var ok=function(){leitor.textContent='Copiado';b.textContent='Copiado';b.classList.add('copiado');b.setAttribute('data-cursor-label','Copiado');clearTimeout(volta);volta=setTimeout(function(){leitor.textContent='';b.textContent='Copiar';b.classList.remove('copiado');b.setAttribute('data-cursor-label','Copiar');},1800);};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){window.location.href=destino;});
       else window.location.href=destino;
     });
@@ -835,7 +897,10 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
   /* Formulário: abre a mensagem pronta no WhatsApp ou no e-mail */
   var form=document.getElementById('form-contato'),nota=document.getElementById('form-nota');
   function avisar(txt,erro){nota.textContent=txt;nota.classList.toggle('erro',!!erro);}
+  function marcar(c){if(c.validity.valid){c.removeAttribute('aria-invalid');c.removeAttribute('aria-describedby');}else{c.setAttribute('aria-invalid','true');c.setAttribute('aria-describedby','form-nota');}}
+  form.addEventListener('input',function(e){if(e.target.validity.valid)marcar(e.target);});
   function valido(){
+    form.querySelectorAll('input,textarea').forEach(marcar);
     if(form.checkValidity())return true;
     var inv=form.querySelector('input:invalid,textarea:invalid');
     avisar(inv&&inv.name==='email'?'Confira o e-mail ou deixe o campo em branco.':'Preencha seu nome e a mensagem para continuar.',true);
@@ -858,13 +923,14 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
 })();
 </script>
 <script>
-/* Cursor "Seta Chanfrada": segue o mouse no próprio evento, sem atraso. Só em mouse/touchpad e sem "reduzir movimento". */
+/* Cursor "Seta Chanfrada": uma atualização por quadro (requestAnimationFrame); com "reduzir movimento", na hora.
+   Só em mouse/touchpad e fora do alto contraste. */
 (function(){
   if(!window.matchMedia)return;
-  var fino=matchMedia('(hover: hover) and (pointer: fine)'),calmo=matchMedia('(prefers-reduced-motion: reduce)');
-  var raiz=document.documentElement,el=null,rotulo=null,x=0,y=0;
+  var fino=matchMedia('(hover: hover) and (pointer: fine)'),contraste=matchMedia('(forced-colors: active)'),calmo=matchMedia('(prefers-reduced-motion: reduce)');
+  var raiz=document.documentElement,el=null,rotulo=null,x=0,y=0,alvo=null,quadro=0,rolagem=0;
   var CAMPO='input,textarea,select,[contenteditable="true"]';
-  function pode(){return fino.matches&&!calmo.matches;}
+  function pode(){return fino.matches&&!contraste.matches;}
   function liga(nome,v){el.classList.toggle(nome,!!v);}
   function criar(){
     el=document.createElement('div');el.className='cur-seta';el.setAttribute('aria-hidden','true');
@@ -881,25 +947,243 @@ html[data-tema="claro"] .card-connector{--ponta:rgba(86,70,188,.9);--pico:#5646B
     liga('is-label',texto);
     liga('is-flip',raiz.clientWidth-x<110);
   }
-  function sincronizar(){if(el&&el.classList.contains('is-on'))estado(document.elementFromPoint(x,y));}
-  function esconder(){if(el){liga('is-on',false);liga('is-down',false);}raiz.classList.remove('has-custom-cursor');}
+  function pintar(){
+    quadro=0;
+    el.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    liga('is-on',true);raiz.classList.add('has-custom-cursor');
+    estado(alvo);
+  }
+  function sincronizar(){rolagem=0;if(el&&el.classList.contains('is-on'))estado(document.elementFromPoint(x,y));}
+  function esconder(){
+    if(quadro){cancelAnimationFrame(quadro);quadro=0;}
+    if(el){liga('is-on',false);liga('is-down',false);}
+    raiz.classList.remove('has-custom-cursor');
+  }
   document.addEventListener('mousemove',function(e){
     if(!pode())return;
     if(!el)criar();
-    x=e.clientX;y=e.clientY;
-    el.style.transform='translate3d('+x+'px,'+y+'px,0)';
-    liga('is-on',true);raiz.classList.add('has-custom-cursor');
-    estado(e.target);
+    x=e.clientX;y=e.clientY;alvo=e.target;
+    if(calmo.matches)pintar();else if(!quadro)quadro=requestAnimationFrame(pintar);
   },{passive:true});
-  document.addEventListener('mousedown',function(e){if(el&&e.button===0)liga('is-down',true);},true);
-  ['mouseup','dragend','contextmenu'].forEach(function(t){document.addEventListener(t,function(){if(el)liga('is-down',false);},true);});
-  document.addEventListener('scroll',sincronizar,{passive:true,capture:true});
+  document.addEventListener('mousedown',function(e){if(el&&e.button===0)liga('is-down',true);},{capture:true,passive:true});
+  ['mouseup','dragend','contextmenu'].forEach(function(t){document.addEventListener(t,function(){if(el)liga('is-down',false);},{capture:true,passive:true});});
+  document.addEventListener('scroll',function(){if(!rolagem)rolagem=requestAnimationFrame(sincronizar);},{passive:true,capture:true});
   document.addEventListener('click',function(){setTimeout(sincronizar,0);},true);
   /* o botão Copiar troca a etiqueta um instante depois do clique */
   if(window.MutationObserver)new MutationObserver(sincronizar).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-cursor-label']});
   raiz.addEventListener('mouseleave',esconder);
   window.addEventListener('blur',esconder);
-  [fino,calmo].forEach(function(m){if(m.addEventListener)m.addEventListener('change',function(){if(!pode())esconder();});});
+  [fino,contraste].forEach(function(m){if(m.addEventListener)m.addEventListener('change',function(){if(!pode())esconder();});});
+})();
+</script>
+<script>
+/* Sistema sonoro híbrido: "Orgânico" no clique e "Editorial Tátil" na digitação. Sem som no hover.
+   Só Web Audio API, sem arquivos nem bibliotecas. Parâmetros de síntese do kit original. */
+(function(){
+  const cfg = {
+    /* ---------- ajuste aqui ---------- */
+    CLICK_GAIN: 0.24,          // volume do clique (0 a 1)
+    TYPE_GAIN: 0.42,           // volume da digitação (0 a 1)
+    LOWPASS_HZ: 2600,          // passa-baixa da digitação: menor = mais abafado
+    CLICK_LOWPASS_HZ: 1900,    // passa-baixa do clique
+    ENABLED_DEFAULT: false,    // true = o site já abre com o som ligado
+    /* --------------------------------- */
+    CLICK_JITTER: 0.05,
+    TYPE_JITTER: 0.07,
+    TYPE_COOLDOWN_MS: 35,
+    STORAGE_KEY: 'ui-sound',
+    CLICK_SELECTOR: 'a, button, [role="button"], [data-sound="click"]',
+    FIELD_TYPES: ['text', 'email', 'search', 'tel'],
+    IGNORE_ATTR: 'data-sound-ignore'
+  };
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  const toque = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+
+  let enabled = cfg.ENABLED_DEFAULT;
+  try {
+    const salvo = window.localStorage.getItem(cfg.STORAGE_KEY);
+    if (salvo === 'on') enabled = true;
+    if (salvo === 'off') enabled = false;
+  } catch (e) {}
+
+  /* tudo abaixo só passa a existir quando o som está ligado e a pessoa interage */
+  let ctx = null, ruido = null, barraClique = null, barraTecla = null, suspenso = false, ultimaTecla = 0;
+
+  const ruidoRosa = (duracao) => {   // filtro de Paul Kellet
+    const n = Math.max(1, Math.round(ctx.sampleRate * duracao));
+    const buffer = ctx.createBuffer(1, n, ctx.sampleRate), d = buffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, max = 1e-12;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759;
+      b2 = 0.96900 * b2 + w * 0.1538520; b3 = 0.86650 * b3 + w * 0.3104856;
+      b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
+      d[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362;
+      b6 = w * 0.115926;
+      if (Math.abs(d[i]) > max) max = Math.abs(d[i]);
+    }
+    for (let i = 0; i < n; i++) d[i] /= max;
+    return buffer;
+  };
+
+  /* um barramento por tipo de som: passa-baixa + volume geral, reaproveitado em todos os toques */
+  const barramento = (corte, ganho) => {
+    const passaBaixa = ctx.createBiquadFilter(), volume = ctx.createGain();
+    passaBaixa.type = 'lowpass'; passaBaixa.frequency.value = corte; passaBaixa.Q.value = 0.7071;
+    volume.gain.value = ganho;
+    passaBaixa.connect(volume).connect(ctx.destination);
+    return passaBaixa;
+  };
+
+  const preparar = () => {
+    if (ctx) return true;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
+    try {
+      ctx = new AudioCtx();
+      ruido = ruidoRosa(0.3);
+      barraClique = barramento(cfg.CLICK_LOWPASS_HZ, cfg.CLICK_GAIN);
+      barraTecla = barramento(cfg.LOWPASS_HZ, cfg.TYPE_GAIN);
+      return true;
+    } catch (e) { ctx = null; return false; }
+  };
+  const retomar = () => {
+    if (!preparar()) return Promise.resolve(false);
+    if (ctx.state === 'running' && !suspenso) return Promise.resolve(true);
+    suspenso = false;
+    return ctx.resume().then(() => ctx.state === 'running', () => false);
+  };
+  const suspender = () => {
+    if (!ctx || suspenso || ctx.state === 'closed') return;
+    suspenso = true;
+    ctx.suspend().catch(() => {});
+  };
+
+  /* uma voz: fonte -> (filtro) -> envelope -> barramento; ao terminar, desconecta os nós */
+  const voz = (fonte, filtro, barra, t, env, escala) => {
+    const [subida, pico, fim, resto] = env, g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001 * escala, t);
+    g.gain.linearRampToValueAtTime(pico * escala, t + subida);
+    g.gain.exponentialRampToValueAtTime(resto * escala, t + fim);
+    (filtro ? fonte.connect(filtro) : fonte).connect(g).connect(barra);
+    fonte.onended = () => { fonte.disconnect(); if (filtro) filtro.disconnect(); g.disconnect(); };
+  };
+  const tom = (forma, de, para, queda, dura, barra, t, env, escala) => {
+    const o = ctx.createOscillator();
+    o.type = forma;
+    o.frequency.setValueAtTime(de, t);
+    o.frequency.exponentialRampToValueAtTime(para, t + queda);
+    voz(o, null, barra, t, env, escala);
+    o.start(t); o.stop(t + dura);
+  };
+  const sopro = (freq, q, dura, margem, barra, t, env, escala) => {
+    const fonte = ctx.createBufferSource(), banda = ctx.createBiquadFilter();
+    fonte.buffer = ruido;
+    banda.type = 'bandpass'; banda.frequency.setValueAtTime(freq, t); banda.Q.setValueAtTime(q, t);
+    voz(fonte, banda, barra, t, env, escala);
+    fonte.start(t, Math.random() * Math.max(0.01, ruido.duration - margem), dura);
+  };
+  const variar = (faixa) => 1 + (Math.random() * 2 - 1) * faixa;
+
+  /* "Minimalista e Orgânico", ~85 ms. env = [subida, pico, fim, volume no fim] */
+  const clique = () => {
+    const t = ctx.currentTime, j = variar(cfg.CLICK_JITTER);
+    tom('sine', 290 * j, 108 * j, 0.068, 0.09, barraClique, t, [0.004, 0.78, 0.085, 0.0004], 1);
+    tom('sine', 475 * j, 240 * j, 0.036, 0.048, barraClique, t, [0.003, 0.14, 0.042, 0.0001], 1);
+    sopro(1120 * j, 1.1, 0.045, 0.06, barraClique, t, [0.0025, 0.42, 0.038, 0.0002], 1);
+  };
+
+  /* "Editorial e Tátil", encaixe duplo ~58 ms. Espaço, Enter e Backspace: mais graves e discretos */
+  const tecla = (key) => {
+    const agora = performance.now();
+    if (agora - ultimaTecla < cfg.TYPE_COOLDOWN_MS) return;
+    ultimaTecla = agora;
+    let altura = 1, escala = 1;
+    if (key === ' ') { altura = 0.80; escala = 0.88; }
+    else if (key === 'Enter' || key === 'Backspace') { altura = 0.76; escala = 0.92; }
+    const p = variar(cfg.TYPE_JITTER) * altura, t = ctx.currentTime, t2 = t + 0.028;
+    sopro(2150 * p, 1.7, 0.022, 0.04, barraTecla, t, [0.001, 0.65, 0.015, 0.0003], escala);
+    tom('triangle', 860 * p, 340 * p, 0.016, 0.022, barraTecla, t, [0.0012, 0.24, 0.018, 0.0001], escala);
+    sopro(1480 * p, 1.5, 0.03, 0.04, barraTecla, t2, [0.0015, 0.42 * 0.72, 0.022, 0.0002], escala);
+    tom('sine', 520 * p, 220 * p, 0.024, 0.032, barraTecla, t2, [0.0015, 0.22 * 0.72, 0.028, 0.0001], escala);
+  };
+
+  const tocar = (som, key) => {
+    if (!enabled || document.hidden) return;
+    if (ctx && !suspenso && ctx.state === 'running') { som(key); return; }
+    const pedido = performance.now();
+    /* nada de som atrasado: se o áudio demorar a liberar, descarta */
+    retomar().then((ok) => { if (ok && enabled && performance.now() - pedido < 250) som(key); });
+  };
+
+  const bloqueado = (el) => !!el.closest('[' + cfg.IGNORE_ATTR + '], :disabled, [disabled], [aria-disabled="true"]');
+  const campo = (el) => {
+    if (!(el instanceof HTMLElement) || bloqueado(el)) return false;
+    if (el instanceof HTMLTextAreaElement) return !el.readOnly;
+    if (el instanceof HTMLInputElement) return cfg.FIELD_TYPES.includes(el.type) && !el.readOnly;
+    return el.isContentEditable;
+  };
+
+  /* libera o áudio no primeiro gesto (no toque, o navegador só libera ao soltar o dedo) */
+  ['pointerdown', 'pointerup', 'touchend', 'keydown'].forEach((tipo) =>
+    document.addEventListener(tipo, () => { if (!enabled) return; retomar(); }, { capture: true, passive: true }));
+
+  document.addEventListener('click', (e) => {
+    if (!enabled) return;
+    if (!e.isTrusted || !(e.target instanceof Element) || !e.target.closest(cfg.CLICK_SELECTOR) || bloqueado(e.target)) return;
+    /* Enter num campo "clica" no botão de envio: a tecla já fez o som */
+    if (e.detail === 0 && campo(document.activeElement)) return;
+    tocar(clique);
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (!enabled) return;
+    if (toque.matches || e.repeat || e.isComposing || e.keyCode === 229 || e.metaKey || typeof e.key !== 'string') return;
+    if ((e.ctrlKey || e.altKey) && !(e.getModifierState && e.getModifierState('AltGraph'))) return;
+    if ((e.key.length === 1 || e.key === 'Backspace' || e.key === 'Enter') && campo(e.target)) tocar(tecla, e.key);
+  }, true);
+
+  /* aba oculta: suspende o áudio (com uma folga para o clique que abriu a outra aba terminar) */
+  let adiar = 0;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(adiar);
+    if (document.hidden) adiar = setTimeout(suspender, 150);
+  });
+
+  /* ---------- botão liga/desliga, ao lado do botão de tema ---------- */
+  const vizinho = document.getElementById('tema');
+  if (!vizinho) return;
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.id = 'som';
+  botao.className = 'btn btn-contorno btn-quadrado btn-peq btn-som';
+  botao.setAttribute(cfg.IGNORE_ATTR, '');
+  botao.setAttribute('aria-label', 'Efeitos sonoros');
+  botao.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="ondas" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  const pintar = () => {
+    botao.setAttribute('aria-pressed', String(enabled));
+    botao.title = enabled ? 'Desativar sons' : 'Ativar sons';
+  };
+  botao.addEventListener('click', () => {
+    enabled = !enabled;
+    try { window.localStorage.setItem(cfg.STORAGE_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+    pintar();
+    if (enabled) tocar(clique);   // um clique de confirmação ao ligar
+    else suspender();
+  });
+  pintar();
+  vizinho.insertAdjacentElement('afterend', botao);
+})();
+</script>
+<script>
+/* Aba oculta: pausa as animações dos conectores */
+(function(){
+  var raiz=document.documentElement;
+  function ver(){raiz.classList.toggle('is-tab-hidden',document.hidden);}
+  document.addEventListener('visibilitychange',ver);
+  ver();
 })();
 </script>
 </body>
