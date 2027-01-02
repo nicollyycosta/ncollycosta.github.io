@@ -50,7 +50,7 @@ document.documentElement.setAttribute('data-tema',t);})();
       "name": "Nicolly Costa | Recursos Humanos e Recrutamento e Seleção",
       "inLanguage": "pt-BR",
       "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nicollycosta.com.br/logo-google.png", "width": 1200, "height": 1200},
-      "dateModified": "2026-12-30",
+      "dateModified": "2027-01-01",
       "mainEntity": {"@id": "https://nicollycosta.com.br/#nicolly"}
     },
     {
@@ -246,6 +246,64 @@ p{text-wrap:pretty}
 .lista-obj strong{display:block;font-family:var(--titulo);font-weight:600;color:var(--tinta);font-size:15.5px}
 .lista-obj span{display:block;font-size:14px;color:var(--suave);margin-top:2px}
 
+/* ---------- Sobre em linha do tempo ---------- */
+.vida-lista{list-style:none;position:relative;padding-left:38px}
+.vida-item{position:relative}
+.vida-item+.vida-item{margin-top:44px}
+.vida-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.vida-meta b{display:inline-flex;align-items:center;gap:11px;font-weight:700;color:var(--acento)}
+.vida-meta b::before{content:"";width:8px;height:8px;background:var(--acento);transform:rotate(45deg)}
+.vida-item h3{margin-top:12px;font-size:clamp(26px,2.7vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.vida-item .papel{font-family:var(--titulo);font-size:clamp(15.5px,1.3vw,17px);font-weight:600;margin-top:10px}
+.vida-item .texto{margin-top:16px;max-width:600px;font-size:clamp(15.5px,1.2vw,16.5px);color:var(--tinta)}
+.vida-item .texto+.texto{margin-top:12px;color:var(--suave)}
+.vida-item .marcadores{display:grid;gap:14px;margin-top:20px;max-width:600px}
+.vida-item .marcadores strong{display:block;font-family:var(--titulo);font-weight:600;font-size:15.5px;line-height:1.4}
+.vida-item .marcadores span{display:block;font-size:14.5px;line-height:1.5;color:var(--suave)}
+.vida-regua{display:none}
+.vida-nav{display:none}
+/* eixo vertical na versão em lista (celular e telas baixas) */
+.vida-lista::before{content:"";position:absolute;left:5px;top:8px;bottom:0;width:1px;background:var(--linha-2)}
+.vida-lista::after{content:"";position:absolute;left:5px;top:8px;bottom:0;width:10px;background:repeating-linear-gradient(180deg,var(--linha-2) 0 1px,transparent 1px 12px)}
+.vida-item .vida-meta b::before{position:absolute;left:-37px;top:6px;width:9px;height:9px;outline:6px solid var(--fundo);outline-offset:0}
+/* palco fixo: o texto troca e o marcador desce conforme a página rola */
+.vida.palco .vida-fixo{position:sticky;top:75px;min-height:calc(100vh - 75px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.vida.palco .cab{margin-bottom:clamp(32px,5vh,52px)}
+.vida.palco .vida-grade{display:grid;grid-template-columns:minmax(0,1fr) 110px 250px;align-items:stretch}
+.vida.palco .vida-lista{grid-column:1;grid-row:1;display:grid;padding:0;min-height:348px}
+.vida.palco .vida-lista::before,.vida.palco .vida-lista::after{content:none}
+.vida.palco .vida-item{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .16s var(--ease),transform .16s var(--ease),visibility 0s .16s}
+.vida.palco .vida-item.antes{transform:translateY(-12px)}
+.vida.palco .vida-item.ativo{opacity:1;visibility:visible;transform:none;transition:opacity .36s var(--ease) .1s,transform .36s var(--ease) .1s,visibility 0s .1s}
+.vida.palco .vida-item .vida-meta b::before{position:static;width:8px;height:8px;outline:0}
+.vida.palco .vida-regua{display:block;position:relative;grid-column:2/4;grid-row:1}
+.vida-regua svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vida-regua .risco{stroke:var(--suave);stroke-width:1.2}
+.vida-regua .eixo{stroke:var(--linha-2);stroke-width:1}
+.vida-regua .feito{stroke:var(--acento);stroke-width:1.5}
+.vida-regua .ligacao{fill:none;stroke:var(--acento);stroke-width:1.5}
+.vida-regua .no{fill:var(--fundo);stroke:var(--suave);stroke-width:1.2}
+.vida-regua .no.passou{stroke:var(--acento)}
+.vida-regua .cursor{fill:var(--acento)}
+.vida-ponto{position:absolute;right:62px;padding:8px 12px;white-space:nowrap;transform:translateY(-50%);border:0;background:var(--fundo);text-align:right;font-family:var(--titulo);color:var(--suave);cursor:pointer;transition:color .2s}
+.vida-ponto small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+.vida-ponto strong{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.vida-ponto:hover{color:var(--tinta)}
+.vida-ponto[aria-current="step"] small{color:var(--acento)}
+.vida-ponto[aria-current="step"] strong{color:var(--tinta);font-weight:700}
+.vida.palco .vida-nav{display:flex;align-items:center;gap:12px;margin-top:22px}
+.vida-nav .btn{--sob:var(--fundo);min-width:104px;min-height:42px;padding:0 20px}
+.vida-nav .btn[aria-disabled="true"]{background:var(--linha);color:var(--suave);opacity:.5;transform:none}
+.vida-conta{min-width:70px;font-family:var(--titulo);font-size:14.5px;font-weight:600;color:var(--suave);font-variant-numeric:tabular-nums}
+.vida-conta b{color:var(--tinta);font-weight:700}
+.vida-dica{display:flex;align-items:center;gap:12px;margin-left:12px;font-size:13px;color:var(--suave)}
+.vida-rato{flex:none;width:16px;height:24px;overflow:visible}
+.vida-rato path{fill:none;stroke:var(--acento);stroke-width:1.5}
+.vida-rato rect{fill:var(--acento);animation:vida-roda 1.8s var(--ease) infinite}
+@keyframes vida-roda{0%{transform:translateY(0);opacity:0}25%{opacity:1}70%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+.is-tab-hidden .vida-rato rect{animation-play-state:paused}
+@media print{.vida{height:auto!important}}
+
 /* ---------- Experiência ---------- */
 .exp-grade{display:grid;gap:clamp(28px,4vw,48px);align-items:start}
 .exp-texto .desc{margin-top:18px;max-width:380px}
@@ -333,6 +391,27 @@ footer a:hover{color:var(--acento)}
 /* ---------- Entrada suave ---------- */
 .js .revelar{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .revelar.visto{opacity:1;transform:none}
+
+/* ---------- Princípios, Processo e Competências: destaque ao passar o mouse ---------- */
+@media (hover:hover) and (pointer:fine){
+  .js :is(.principios,.passos,.trio)>.dossie.visto{transition:transform .38s var(--ease),opacity .38s var(--ease)}
+  :is(.principios,.passos,.trio) .num,:is(.principios,.passos,.trio) .forma .corpo{transition:stroke .3s,fill .3s,background-color .3s,border-color .3s}
+  :is(.principios,.passos,.trio) .card-connector{transition:width .38s var(--ease)}
+  :is(.principios,.passos,.trio):has(>.dossie:hover)>.dossie:not(:hover){opacity:.6}
+  :is(.principios,.passos,.trio)>.dossie:hover{z-index:2}
+  :is(.principios,.passos,.trio)>.dossie:hover>.forma .corpo{fill:var(--etiqueta);stroke:var(--acento)}
+  .trio .chips li::before{transition:background-color .3s}
+  .trio>.dossie:hover .chips li::before{background:var(--ficha)}
+  :is(.principios,.passos,.trio)>.dossie:hover>.num{background:var(--placa);border-color:var(--acento)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .js :is(.principios,.passos,.trio)>.dossie.visto:hover{transform:scale(1.02)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (min-width:960px){
+  .js :is(.principios,.passos,.trio)>.dossie.visto:hover{transform:scale(1.055)}
+  /* o conector acompanha: encurta para continuar tocando o card vizinho */
+  :is(.principios,.passos,.trio)>.dossie:hover>.card-connector{width:calc(var(--gap) - 10px)}
+}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:767px){
@@ -589,27 +668,52 @@ html[data-tema="claro"] .card-connector{--connector-peak:#5646BC;--connector-tip
 
 <section class="sobre" id="sobre" aria-labelledby="t-sobre">
   <div class="wrap">
+    <div class="vida" id="vida"><div class="vida-fixo">
     <div class="cab revelar">
       <div><p class="indice"><b>01</b>Sobre<i class="traco" aria-hidden="true"></i></p><h2 id="t-sobre">Quem é Nicolly Costa</h2></div>
       <p class="desc">RH com foco em Recrutamento e Seleção, atuando de forma autônoma e remota.</p>
     </div>
-    <div class="sobre-grade">
-      <div class="prosa revelar">
-        <p>Sou profissional de Recursos Humanos com foco em Recrutamento e Seleção, baseada no Brasil e graduanda em Gestão de Recursos Humanos pela Faculdade GRAN.</p>
-        <p>Atuo na ponta da atração de talentos: mapeio perfis, faço a abordagem ativa, conduzo a triagem e entrego ao cliente candidatos alinhados ao que a vaga realmente pede. Acredito que um bom processo seletivo une uma visão humanizada a uma operação eficiente, com registro de cada etapa.</p>
-        <p>Hoje trabalho de forma autônoma e remota em projetos de recrutamento, e sigo investindo em formação para tornar minha atuação cada vez mais estratégica e orientada por dados.</p>
-      </div>
-      <div class="dossie revelar">
-        <div class="dossie-topo"><p class="dossie-aba">Objetivos de carreira</p></div>
-        <div class="dossie-corpo">
-          <ul class="marcadores lista-obj">
+    <div class="vida-grade">
+      <ol class="vida-lista">
+        <li class="vida-item" data-periodo="2026" data-rotulo="Formação em RH">
+          <p class="vida-meta"><b>2026</b><span>Base</span></p>
+          <h3>Gestão de Recursos Humanos</h3>
+          <p class="papel">Graduanda pela Faculdade GRAN</p>
+          <p class="texto">Sou profissional de Recursos Humanos, baseada no Brasil, com foco em Recrutamento e Seleção.</p>
+        </li>
+        <li class="vida-item" data-periodo="Na prática" data-rotulo="Atração de talentos">
+          <p class="vida-meta"><b>Na prática</b><span>Atuação</span></p>
+          <h3>Na ponta da atração de talentos</h3>
+          <p class="papel">Do mapeamento à entrega ao cliente</p>
+          <p class="texto">Mapeio perfis, faço a abordagem ativa, conduzo a triagem e entrego ao cliente candidatos alinhados ao que a vaga realmente pede.</p>
+          <p class="texto">Acredito que um bom processo seletivo une uma visão humanizada a uma operação eficiente, com registro de cada etapa.</p>
+        </li>
+        <li class="vida-item" data-periodo="Hoje" data-rotulo="Autônoma e remota">
+          <p class="vida-meta"><b>Hoje</b><span>Momento atual</span></p>
+          <h3>Autônoma, remota e em formação</h3>
+          <p class="papel">Projetos de recrutamento</p>
+          <p class="texto">Trabalho de forma autônoma e remota em projetos de recrutamento, e sigo investindo em formação para tornar minha atuação cada vez mais estratégica e orientada por dados.</p>
+        </li>
+        <li class="vida-item" data-periodo="A seguir" data-rotulo="Objetivos">
+          <p class="vida-meta"><b>A seguir</b><span>Objetivos de carreira</span></p>
+          <h3>Para onde quero ir</h3>
+          <ul class="marcadores">
             <li><strong>Crescer em Recrutamento e Seleção</strong><span>Consolidar experiência em processos completos, do alinhamento de perfil ao fechamento da vaga.</span></li>
             <li><strong>Atuação estratégica</strong><span>Usar indicadores e ferramentas de análise para contratações mais rápidas e assertivas.</span></li>
             <li><strong>Novas oportunidades</strong><span>Aberta a estágios, projetos freelance e posições em R&amp;S, inclusive remotas e internacionais.</span></li>
           </ul>
-        </div>
-      </div>
+        </li>
+      </ol>
+      <div class="vida-regua" id="vida-regua" role="group" aria-label="Linha do tempo"></div>
     </div>
+    <div class="vida-nav">
+      <span class="vida-conta" id="vida-conta" aria-hidden="true"></span>
+      <button class="btn btn-contorno" type="button" id="vida-ant">Anterior</button>
+      <button class="btn btn-contorno" type="button" id="vida-prox">Próximo</button>
+      <p class="vida-dica"><svg class="vida-rato" viewBox="0 0 16 24" aria-hidden="true"><path d="M4.5 .75H11.5L15.25 4.5V19.5L11.5 23.25H4.5L.75 19.5V4.5Z"/><rect x="7" y="5" width="2" height="5"/></svg>Role a rodinha do mouse para girar a linha do tempo</p>
+      <span class="so-leitor" id="vida-aviso" role="status"></span>
+    </div>
+    </div></div>
   </div>
 </section>
 
@@ -1163,6 +1267,97 @@ html[data-tema="claro"] .card-connector{--connector-peak:#5646BC;--connector-tip
   });
   pintar();
   vizinho.insertAdjacentElement('afterend', botao);
+})();
+</script>
+<script>
+/* Sobre em linha do tempo: a rolagem natural da página move o marcador. O conteúdo fica no HTML. */
+(function(){
+  function id(x){return document.getElementById(x);}
+  var vida=id('vida');if(!vida)return;
+  var fixo=vida.firstElementChild,regua=id('vida-regua'),itens=[].slice.call(vida.querySelectorAll('.vida-item')),n=itens.length;
+  var ant=id('vida-ant'),prox=id('vida-prox'),conta=id('vida-conta'),aviso=id('vida-aviso'),NS='http://www.w3.org/2000/svg';
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ligado=false,passo=0,atual=-1,pos=0,alvo=0,quadro=0,X=0,H=0,pedido=-1,TOPO=75,M=10;
+  function forma(tag,classe){var e=document.createElementNS(NS,tag);e.setAttribute('class',classe);svg.appendChild(e);return e;}
+  function atr(e,o){for(var k in o)e.setAttribute(k,o[k]);}
+  function limitar(v){return Math.max(0,Math.min(n-1,v));}
+  function dois(v){return v<10?'0'+v:''+v;}
+  var svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');regua.appendChild(svg);
+  var eixo=forma('line','eixo'),feito=forma('line','feito'),RISCOS=(n-1)*10+1,riscos=[],nos=[],i;
+  for(i=0;i<RISCOS;i++)riscos.push(forma('line','risco'));
+  for(i=0;i<n;i++){nos.push(forma('path','no'));nos[i].setAttribute('d','M0 -6L6 0L0 6L-6 0Z');}
+  var ligacao=forma('path','ligacao'),cursor=forma('path','cursor');cursor.setAttribute('d','M0 -8L8 0L0 8L-8 0Z');
+  var pontos=itens.map(function(it,k){
+    var b=document.createElement('button'),s=document.createElement('small'),t=document.createElement('strong');
+    b.type='button';b.className='vida-ponto';s.textContent=it.getAttribute('data-periodo');t.textContent=it.getAttribute('data-rotulo');
+    b.appendChild(s);b.appendChild(t);b.addEventListener('click',function(){ir(k);});regua.appendChild(b);return b;
+  });
+  function y(v){return M+(H-2*M)*v/(n-1);}
+
+  var largs=[];
+  function larg(v){var a=Math.floor(v),b=Math.min(n-1,a+1);return largs[a]+(largs[b]-largs[a])*(v-a);}
+
+  function desenhar(){
+    var yc=y(pos),k,v,f,q,p=M,c=12,xm=46,ini=14,d;
+    atr(feito,{x1:X,x2:X,y1:y(0),y2:yc});
+    for(k=0;k<RISCOS;k++){
+      v=k/10;f=Math.max(0,1-Math.abs(v-pos)/.55);q=k%10===0?20:12;
+      atr(riscos[k],{x1:X+7,x2:(X+7+q+f*f*14).toFixed(1),y1:y(v),y2:y(v),opacity:(.3+.7*f*f).toFixed(2)});
+      riscos[k].style.stroke=f>0.02?'var(--acento)':'';
+    }
+    for(k=0;k<n;k++){nos[k].setAttribute('transform','translate('+X+' '+y(k)+')');nos[k].setAttribute('class',k<=pos+.02?'no passou':'no');}
+    cursor.setAttribute('transform','translate('+X+' '+yc.toFixed(2)+')');
+    /* ligação em ângulos de 45°, do título do marco até o marcador */
+    d=yc-p;
+    var fim=X-20-larg(pos),s=d<0?-1:1,cc=Math.min(c,Math.abs(d)/2);
+    ligacao.setAttribute('d','M'+ini+' '+p+'H'+(xm-cc)+'L'+xm+' '+(p+s*cc)+'V'+(yc-s*cc).toFixed(2)+'L'+(xm+cc)+' '+yc.toFixed(2)+'H'+fim+'M'+(X-56)+' '+yc.toFixed(2)+'H'+(X-8));
+  }
+  function animar(){
+    quadro=0;pos+=(alvo-pos)*(reduz?1:.16);if(Math.abs(alvo-pos)<.002)pos=alvo;
+    desenhar();if(pos!==alvo)quadro=requestAnimationFrame(animar);
+  }
+  function marcar(k){
+    if(k===atual)return;atual=k;
+    itens.forEach(function(it,j){it.classList.toggle('ativo',j===k);it.classList.toggle('antes',j<k);});
+    pontos.forEach(function(b,j){if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    conta.innerHTML='<b>'+dois(k+1)+'</b> / '+dois(n);
+    ant.setAttribute('aria-disabled',k===0);prox.setAttribute('aria-disabled',k===n-1);
+  }
+  function rolar(){
+    if(!ligado)return;
+    var v=limitar((TOPO-vida.getBoundingClientRect().top)/passo),b=Math.floor(v),r=Math.max(0,Math.min(1,(v-b-.25)/.5));
+    alvo=b+r*r*(3-2*r);marcar(limitar(Math.round(v)));
+    if(pedido>=0&&pedido===atual){aviso.textContent=itens[pedido].textContent.replace(/\s+/g,' ').trim();pedido=-1;}
+    if(!quadro&&alvo!==pos)quadro=requestAnimationFrame(animar);
+  }
+  function ir(k){
+    k=limitar(k);if(!ligado||k===atual)return;pedido=k;
+    window.scrollTo({top:window.pageYOffset+vida.getBoundingClientRect().top-TOPO+k*passo,behavior:reduz?'auto':'smooth'});
+  }
+  function medir(){
+    vida.classList.add('palco');vida.style.height='';
+    ligado=window.innerWidth>=960&&fixo.scrollHeight<=window.innerHeight-TOPO+2;
+    vida.classList.toggle('palco',ligado);
+    if(!ligado)return;
+    passo=Math.round(Math.max(320,window.innerHeight*.55));
+    vida.style.height=fixo.offsetHeight+passo*(n-1)+'px';
+    var q=regua.getBoundingClientRect();H=q.height;X=q.width-50;
+    pontos.forEach(function(b,k){b.style.top=y(k)+'px';});
+    largs=pontos.map(function(b){return b.offsetWidth;});
+    rolar();pos=alvo;desenhar();
+  }
+  ant.addEventListener('click',function(){ir(atual-1);});
+  prox.addEventListener('click',function(){ir(atual+1);});
+  vida.addEventListener('keydown',function(e){
+    if(!ligado||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;
+    if(!d||limitar(atual+d)===atual)return;
+    e.preventDefault();ir(atual+d);
+  });
+  window.addEventListener('scroll',rolar,{passive:true});
+  window.addEventListener('resize',medir);
+  medir();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(medir);
 })();
 </script>
 <script>
